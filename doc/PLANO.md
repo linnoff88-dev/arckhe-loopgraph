@@ -73,7 +73,7 @@ estável em `assets/img/`. Mapa completo de uso em **`doc/IMAGENS.md`**. `capa/c
 - [x] `capa/capa.png`
 - [ ] verificaçêo final (checklist v2 + contagem de tópicos × manifesto)
 - [ ] **publicar**: repo `linnoff88-dev/loopgraph` → push → GitHub Pages (raiz, branch main)
-      → skill `atualiza-portal` com a URL `https://linnoff88-dev.github.io/arckhe-/`
+      → skill `atualiza-portal` com a URL `https://linnoff88-dev.github.io/arckhe-loopgraph/arckhe-/`
 
 ## Conteúdo já decidido das trilhas 2–5 (para nêo re-derivar)
 
