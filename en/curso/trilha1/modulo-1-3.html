@@ -1,14 +1,35 @@
-<!DOCTYPE html>
-
-<html class="dark" lang="en">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="loopgraph" name="ARCKHÉ-course"/>
-<title>Module 1.3 — How to move through a graph | Graph Engineering</title>
-<script>
-  (function () {
+<!DOCTYPE html> <html class="dark" lang="en"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta content="width=device-width,initial-scale=1" name="viewport"> <meta content="loopgraph" name="ARCKHÉ-course"> <title>Module 1.3 — How to move through a graph | Graph Engineering</title> <script> (function () {
     try {
       var html = document.documentElement;
       var DEF = { theme: 'ARCKHÉ-dark', font: 'inter', fontScale: 100, lineWidth: 68, leading: 1.7, accent: 'emerald' };
@@ -35,10 +56,7 @@
       s.setProperty('--accent-h', a[0]+''); s.setProperty('--accent-s', a[1]+'%'); s.setProperty('--accent-l', a[2]+'%');
       s.setProperty('--accent', 'hsl(' + a[0] + ' ' + a[1] + '% ' + a[2] + '%)');
     } catch (err) { try { document.documentElement.classList.add('dark'); document.documentElement.style.colorScheme = 'dark'; } catch (e) {} }
-  })();
-  </script>
-<script data-ARCKHÉ-manifest="" type="application/json">
-  {
+  })(); </script> <script data-arckhé-manifest="" type="application/json"> {
     "course": "loopgraph",
     "tracks": [
       { "n": "1", "title": "Fundamentos: o grafo", "modules": [
@@ -67,294 +85,7 @@
         { "id": "5-3", "title": "Biblioteca de prompts", "topics": 6, "href": "curso/trilha5/modulo-5-3.html" }
       ]}
     ]
-  }
-  </script>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#6C67BD', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } } }</script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<link href="../../../assets/learn.css" rel="stylesheet"/>
-<link href="../../../assets/curso.css" rel="stylesheet"/>
-<link href="https://linnoff88-dev.github.io/arckhe-loopgraph/arckhe-/curso/trilha1/modulo-1-3.html" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-loopgraph/arckhe-/en/curso/trilha1/modulo-1-3.html" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-loopgraph/arckhe-/es/curso/trilha1/modulo-1-3.html" hreflang="es" rel="alternate"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
-<style>
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-</style>
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha1/modulo-1-3.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">PT</a><a href="modulo-1-3.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">EN</a><a href="../../../es/curso/trilha1/modulo-1-3.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">ES</a></div>
-<a class="sr-only focus:not-sr-only focus:absolute focus:z-[60] focus:m-2 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-dark-700" href="#conteudo">Skip to content</a>
-<nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="flex justify-between items-center h-14 gap-2">
-<div class="flex items-center space-x-3 flex-shrink-0">
-<a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html">
-<span class="text-2xl">🕸️</span><span class="font-bold text-lg hidden lg:inline">Graph Engineering</span>
-</a>
-<span class="text-neutral-600 hidden sm:inline">|</span>
-<a class="text-sky-400 hover:text-sky-300 text-sm font-medium hidden sm:inline" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">ARCKHÉ AI</a>
-<span class="text-neutral-600 hidden sm:inline">-</span>
-<a class="text-amber-700 hover:text-amber-600 dark:text-slate-300 dark:hover:text-slate-200 text-sm font-medium hidden sm:inline" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">PRO</a>
-</div>
-<div class="flex items-center space-x-1">
-<a class="px-2 sm:px-3 py-1.5 rounded-lg text-sm font-semibold text-emerald-400 bg-emerald-500/10" href="index.html"><span class="lg:hidden">T1</span><span class="hidden lg:inline">Fundamentals</span></a>
-<a class="px-2 sm:px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2/index.html"><span class="lg:hidden">T2</span><span class="hidden lg:inline">Loops</span></a>
-<a class="px-2 sm:px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="../trilha3/index.html"><span class="lg:hidden">T3</span><span class="hidden lg:inline">Comparison</span></a>
-<a class="px-2 sm:px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors" href="../trilha4/index.html"><span class="lg:hidden">T4</span><span class="hidden lg:inline">Practice</span></a>
-<a class="px-2 sm:px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors" href="../trilha5/index.html"><span class="lg:hidden">T5</span><span class="hidden lg:inline">Hands-on</span></a>
-<button class="hidden sm:inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-sm text-neutral-400 hover:text-neutral-100 transition-colors" data-ARCKHÉ-journey-open="" title="My journey" type="button">
-<span aria-hidden="true">◷</span><span class="hidden xl:inline">Journey</span><span aria-hidden="true" class="ARCKHÉ-journey-badge hidden"></span>
-</button>
-<button aria-label="Toggle light/dark theme" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-1" id="theme-toggle">
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg>
-</button>
-</div>
-</div>
-</div>
-</nav>
-<nav aria-label="Navigation trail" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-<div class="flex items-center space-x-2 text-sm text-neutral-400">
-<a class="hover:text-emerald-400" href="../../index.html">Start</a><span>/</span>
-<a class="hover:text-emerald-400" href="index.html">Track 1</a><span>/</span>
-<span class="text-emerald-400">Module 1.3</span>
-</div>
-</nav>
-<header class="bg-gradient-to-br from-emerald-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600" data-ARCKHÉ-module="1-3" data-ARCKHÉ-track="1">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<span class="inline-block px-3 py-1 bg-emerald-500/20 text-emerald-400 text-xs font-semibold rounded-full mb-4">MODULE 1.3</span>
-<h1 class="text-3xl sm:text-4xl font-bold mb-4">🧭 How to move through a graph</h1>
-<p class="text-lg text-neutral-400 max-w-3xl">
-      A static graph is useless. This module is the toolbox: how to traverse it, find the cheapest path,
-      know what runs before what, how many can run in parallel, and how not to get stuck in a cycle.
-      All of this comes up again <em>identical</em> in Track 4, with agents in place of nodes.
-    </p>
-<div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 max-w-2xl">
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">6</div><div class="text-xs text-neutral-400">Topics</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">40</div><div class="text-xs text-neutral-400">Minutes</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">Basic</div><div class="text-xs text-neutral-400">Level</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">Practical</div><div class="text-xs text-neutral-400">Type</div></div>
-</div>
-<div class="mt-6 max-w-2xl bg-dark-800 rounded-xl border border-dark-600 p-4">
-<div class="flex items-center justify-between">
-<span class="text-sm text-neutral-300 font-semibold">Progress in this module</span>
-<div aria-label="Module 1.3 progress" aria-valuemax="100" aria-valuemin="0" class="ARCKHÉ-meter text-sm" data-ARCKHÉ-meter="modulo:1-3" role="progressbar">
-<span class="ARCKHÉ-meter-pct text-emerald-400 font-bold">0%</span><span class="ARCKHÉ-meter-count text-neutral-400 ml-2">0 of 6</span>
-</div>
-</div>
-</div>
-</div>
-</header>
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-<div class="lg:grid lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-10">
-<nav aria-label="Page index" class="hidden lg:block sticky top-24 self-start" data-ARCKHÉ-toc="">
-<p class="text-sm text-neutral-400 mb-3">Section <span class="ARCKHÉ-toc-pos">1</span> of <span class="ARCKHÉ-toc-total">6</span></p>
-<ul class="space-y-1 text-sm">
-<li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-emerald-400" href="#topico-1">1. Choose breadth or depth</a></li>
-<li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-emerald-400" href="#topico-2">2. Find the cheapest path</a></li>
-<li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-emerald-400" href="#topico-3">3. Discover the order</a></li>
-<li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-emerald-400" href="#topico-4">4. Account for parallelism</a></li>
-<li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-emerald-400" href="#topico-5">5. Escape the cycle</a></li>
-<li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-emerald-400" href="#topico-6">6. Write it in JSON</a></li>
-</ul>
-</nav>
-<main class="ARCKHÉ-prose" id="conteudo">
-<!-- TOPICO 1 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-1-3#topico-1" id="topico-1">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">1</span>
-<h2 class="text-2xl font-bold">🚶 Choose: breadth-first or depth-first traversal</h2>
-<button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Mark this topic as a question" type="button"><span aria-hidden="true">?</span><span>I have a question</span></button>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m1-3-t1-p1">
-<strong class="text-emerald-400">Traverse</strong> (or “traversing”) and visiting the nodes of a graph by following its edges.
-      There are two basic ways to do this, and choosing between them isn’t a technical detail: it’s a strategic decision
-      you’ll repeat with agents.
-    </p>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">🆕</span> New here? BFS and DFS</h3>
-<ul class="space-y-2 text-neutral-300 text-sm">
-<li><strong class="text-neutral-100">BFS</strong> (<em>breadth-first search</em>, breadth-first search): visits all the neighbors of a node before going deeper. Imagine exploring a building one floor at a time.</li>
-<li><strong class="text-neutral-100">DFS</strong> (<em>depth-first search</em>, depth-first search): chooses a path and follows it to the end before returning and trying another. Imagine walking down a hallway to the last door before turning back.</li>
-</ul>
-</div>
-<div class="rounded-2xl border border-emerald-500/30 bg-dark-900/40 p-3 sm:p-4 mb-4 overflow-hidden">
-<svg aria-label="Side-by-side comparison of the same tree of nodes. On the left, breadth: nodes are numbered by level, first the top, then the entire middle row, then the entire bottom row. On the right, depth: numbering goes down an entire branch to the end before returning to visit the other branch." class="w-full h-auto" role="img" viewbox="0 0 1000 260">
-<defs>
-<lineargradient id="m13a-grad" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#34d399"></stop><stop offset="1" stop-color="#10b981"></stop></lineargradient>
-<filter height="180%" id="m13a-glow" width="180%" x="-40%" y="-40%"><fegaussianblur result="b" stddeviation="1.8"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter>
-<pattern height="32" id="m13a-grid" patternunits="userSpaceOnUse" width="32"><circle cx="1.3" cy="1.3" fill="#10b981" opacity="0.12" r="1.3"></circle></pattern>
-</defs>
-<rect fill="url(#m13a-grid)" height="260" width="1000" x="0" y="0"></rect>
-<path d="M500,16 L500,244" opacity="0.4" stroke="#9ca3af" stroke-dasharray="9 9" stroke-width="1.5"></path>
-<text fill="#a7f3d0" font-family="Inter,sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="245" y="34">BREADTH (BFS) — level by level</text>
-<g fill="none" opacity="0.5" stroke="#34d399" stroke-width="1.8">
-<path d="M245,86 L150,140"></path><path d="M245,86 L340,140"></path>
-<path d="M150,164 L100,208"></path><path d="M150,164 L200,208"></path>
-<path d="M340,164 L390,208"></path>
-</g>
-<g font-family="Inter,sans-serif" font-size="14" font-weight="600">
-<g filter="url(#m13a-glow)"><circle cx="245" cy="64" fill="#0e2018" r="22" stroke="url(#m13a-grad)" stroke-width="2"></circle></g><text fill="#34d399" text-anchor="middle" x="245" y="70">1</text>
-<circle cx="150" cy="142" fill="#0e2018" r="22" stroke="#34d399" stroke-width="2"></circle><text fill="#a7f3d0" text-anchor="middle" x="150" y="148">2</text>
-<circle cx="340" cy="142" fill="#0e2018" r="22" stroke="#34d399" stroke-width="2"></circle><text fill="#a7f3d0" text-anchor="middle" x="340" y="148">3</text>
-<circle cx="100" cy="210" fill="#0e2018" r="22" stroke="#34d399" stroke-width="2"></circle><text fill="#a7f3d0" text-anchor="middle" x="100" y="216">4</text>
-<circle cx="200" cy="210" fill="#0e2018" r="22" stroke="#34d399" stroke-width="2"></circle><text fill="#a7f3d0" text-anchor="middle" x="200" y="216">5</text>
-<circle cx="390" cy="210" fill="#0e2018" r="22" stroke="#34d399" stroke-width="2"></circle><text fill="#a7f3d0" text-anchor="middle" x="390" y="216">6</text>
-</g>
-<text fill="#9ad6ff" font-family="Inter,sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="750" y="34">DEPTH (DFS) — corridor to the end</text>
-<g fill="none" opacity="0.5" stroke="#697B93" stroke-width="1.8">
-<path d="M750,86 L655,140"></path><path d="M750,86 L845,140"></path>
-<path d="M655,164 L605,208"></path><path d="M655,164 L705,208"></path>
-<path d="M845,164 L895,208"></path>
-</g>
-<g font-family="Inter,sans-serif" font-size="14" font-weight="600">
-<g filter="url(#m13a-glow)"><circle cx="750" cy="64" fill="#0e1b26" r="22" stroke="#697B93" stroke-width="2"></circle></g><text fill="#bfe6ff" text-anchor="middle" x="750" y="70">1</text>
-<circle cx="655" cy="142" fill="#0e1b26" r="22" stroke="#697B93" stroke-width="2"></circle><text fill="#bfe6ff" text-anchor="middle" x="655" y="148">2</text>
-<circle cx="845" cy="142" fill="#0e1b26" r="22" stroke="#697B93" stroke-width="2"></circle><text fill="#bfe6ff" text-anchor="middle" x="845" y="148">5</text>
-<circle cx="605" cy="210" fill="#0e1b26" r="22" stroke="#697B93" stroke-width="2"></circle><text fill="#bfe6ff" text-anchor="middle" x="605" y="216">3</text>
-<circle cx="705" cy="210" fill="#0e1b26" r="22" stroke="#697B93" stroke-width="2"></circle><text fill="#bfe6ff" text-anchor="middle" x="705" y="216">4</text>
-<circle cx="895" cy="210" fill="#0e1b26" r="22" stroke="#697B93" stroke-width="2"></circle><text fill="#bfe6ff" text-anchor="middle" x="895" y="216">6</text>
-</g>
-</svg>
-</div>
-<p class="text-sm text-neutral-400 mb-6">
-<strong class="text-neutral-300">What to look at:</strong> e o <em>same</em> a graph of both sides — only the order of the numbers changes.
-      In breadth, 4 and 5 only appear after the entire second level. In depth, 3 and 4 appear before the right branch is even touched.
-      Neither is “better”: breadth finds the closest one first, depth finds <em>a</em> fast response.
-    </p>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-<div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
-<h4 class="font-bold text-emerald-400 mb-4">✓ Breadth works when</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>You want the closest / shortest (degrees of separation)</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>It’s better to scan many options superficially than to dive deep into one</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>With agents: “give me 8 different approaches, without going into depth”</span></li>
-</ul>
-</div>
-<div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6">
-<h4 class="font-bold text-blue-400 mb-4">✓ Depth works when</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start space-x-2"><span class="text-blue-400">✓</span><span>Any valid solution will do, and you want to get there quickly</span></li>
-<li class="flex items-start space-x-2"><span class="text-blue-400">✓</span><span>The path only makes sense as a whole (you can’t evaluate it halfway through)</span></li>
-<li class="flex items-start space-x-2"><span class="text-blue-400">✓</span><span>With agents: “pursue this hypothesis all the way before switching”</span></li>
-</ul>
-</div>
-</div>
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">⚠️</span> The rule that prevents it from getting stuck</h3>
-<p class="text-neutral-300">Mark which nodes have already been visited. Without that, any cycle turns your traversal into an infinite loop—the algorithm keeps going back and forth between the same two nodes forever. It’s bug number 1 for anyone who writes a traversal by hand.</p>
-</div>
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
-<h3 class="text-lg font-semibold text-emerald-400 mb-4">Key concepts</h3>
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-<div class="bg-dark-700/50 rounded-lg p-4"><div class="text-emerald-400 font-semibold text-sm mb-1">BFS</div><p class="text-xs text-neutral-400">One step at a time</p></div>
-<div class="bg-dark-700/50 rounded-lg p-4"><div class="text-emerald-400 font-semibold text-sm mb-1">DFS</div><p class="text-xs text-neutral-400">Corridor to the end</p></div>
-<div class="bg-dark-700/50 rounded-lg p-4"><div class="text-emerald-400 font-semibold text-sm mb-1">Visited</div><p class="text-xs text-neutral-400">Without marking it, the cycle gets stuck</p></div>
-<div class="bg-dark-700/50 rounded-lg p-4"><div class="text-emerald-400 font-semibold text-sm mb-1">Becomes a strategy</div><p class="text-xs text-neutral-400">Breadth or depth, with agents</p></div>
-</div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Mark as read</span></button>
-</div>
-</section>
-<!-- TOPICO 2 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-1-3#topico-2" id="topico-2">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">2</span>
-<h2 class="text-2xl font-bold">🛣️ Find the cheap path (not the shortest one)</h2>
-<button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Mark this topic as a question" type="button"><span aria-hidden="true">?</span><span>I have a question</span></button>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m1-3-t2-p1">
-      “Shortest path” almost always means <strong>lowest total weight</strong>, not fewer hops.
-      Those are different things, and confusing them costs money. A path with 2 expensive edges can be worse than one with 5 cheap edges.
-    </p>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m1-3-t2-p2">
-      In the morning routine from the previous module, this became obvious: the shortcut had <em>fewer</em> in nodes and also cost less.
-      But change the weight to “risk” and the picture flips — the shortcut may be the shortest path and the most dangerous at the same time.
-      <strong class="text-emerald-400">The weight you choose defines what is “best.”</strong>
-</p>
-<div class="space-y-6 mb-6">
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">1</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
-<h4 class="font-semibold text-white mb-2">Choose the weight before optimizing</h4>
-<p class="text-neutral-300 text-sm">Tokens? Latency? Risk? Confidence? Each choice produces a different optimal route. Optimizing without stating the weights is optimizing in the dark.</p>
-</div>
-</div>
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">2</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
-<h4 class="font-semibold text-white mb-2">Weight can change during execution</h4>
-<p class="text-neutral-300 text-sm">An API’s latency rises, a model gets congested, prices change. An optimal route calculated once becomes a guess after a while.</p>
-</div>
-</div>
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">3</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
-<h4 class="font-semibold text-white mb-2">More than one weight at the same time</h4>
-<p class="text-neutral-300 text-sm">When you want something cheap <em>e</em> reliable, there is no “the” best — only trade-offs. And then you’re already at the problem Track 2 calls “one metric is never enough.”</p>
-</div>
-</div>
-</div>
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
-<h3 class="text-lg font-semibold text-emerald-400 mb-4">Key concepts</h3>
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-<div class="bg-dark-700/50 rounded-lg p-4"><div class="text-emerald-400 font-semibold text-sm mb-1">Short ≠ cheap</div><p class="text-xs text-neutral-400">Count weight, not hops</p></div>
-<div class="bg-dark-700/50 rounded-lg p-4"><div class="text-emerald-400 font-semibold text-sm mb-1">The weight defines the optimum</div><p class="text-xs text-neutral-400">Declare it in advance</p></div>
-<div class="bg-dark-700/50 rounded-lg p-4"><div class="text-emerald-400 font-semibold text-sm mb-1">Dynamic weight</div><p class="text-xs text-neutral-400">Routes age</p></div>
-<div class="bg-dark-700/50 rounded-lg p-4"><div class="text-emerald-400 font-semibold text-sm mb-1">Multi-weight</div><p class="text-xs text-neutral-400">Turns into a trade-off, not an optimum</p></div>
-</div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Mark as read</span></button>
-</div>
-</section>
-<!-- TOPICO 3 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-1-3#topico-3" id="topico-3">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">3</span>
-<h2 class="text-2xl font-bold">📋 Discover the topological order</h2>
-<button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Mark this topic as a question" type="button"><span aria-hidden="true">?</span><span>I have a question</span></button>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m1-3-t3-p1">
-<strong class="text-emerald-400">Topological order</strong> is a valid execution order in a DAG: nothing appears before
-      anything it depends on. That's what the <code class="text-emerald-400">make</code> calculates, which is what your CI calculates —
-      and what your agent graph orchestrator will calculate.
-    </p>
-<div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-emerald-400 mb-4 flex items-center"><span class="mr-2">🎯</span> Two practical consequences</h3>
-<ul class="space-y-2 text-neutral-300">
-<li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>There isn't just one order.</strong> Several queues may be valid. That’s good: it means there’s flexibility—and that flexibility is exactly where parallelism can happen.</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>If you can't order them, there's a cycle.</strong> The algorithm gets stuck, and that’s a <em>diagnosis</em>, not a bug: it just showed you a circular dependency you hadn’t noticed.</span></li>
-</ul>
-</div>
-<div class="bg-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-emerald-400 mb-2 flex items-center"><span class="mr-2">🧪</span> Practical example: order your graph and detect cycles</h3>
-<p class="text-sm text-neutral-400 mb-4"><strong class="text-neutral-300">Objective:</strong> given a dependency graph, get the execution order — and receive a clear error if there’s a cycle. Paste it into the browser console (F12) or run it in Node.</p>
-<div class="code-box bg-dark-900 rounded-lg border border-dark-600 p-4 mb-4 overflow-x-auto">
-<pre class="text-sm text-neutral-300">// grafo: no -&gt; lista de quem DEPENDE dele (roda depois)
+  } </script> <script src="https://cdn.tailwindcss.com"></script> <script>tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#6C67BD', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } } }</script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Atkinson+Hyperlegible&amp;display=swap" rel="stylesheet"> <link href="../../../assets/learn.css" rel="stylesheet"> <link href="../../../assets/curso.css" rel="stylesheet"> <link href="https://linnoff88-dev.github.io/arckhe-loopgraph/curso/trilha1/modulo-1-3.html" hreflang="pt-BR" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-loopgraph/en/curso/trilha1/modulo-1-3.html" hreflang="en" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-loopgraph/es/curso/trilha1/modulo-1-3.html" hreflang="es" rel="alternate"> <meta name="viewport" content="width=device-width,initial-scale=1"> <style>@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(108,103,189,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha1/modulo-1-3.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">PT</a><a href="modulo-1-3.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6c67bd">EN</a><a href="../../../es/curso/trilha1/modulo-1-3.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">ES</a></div> <a class="sr-only focus:not-sr-only focus:absolute focus:z-[60] focus:m-2 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-dark-700" href="#conteudo">Skip to content</a> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-14 gap-2"> <div class="flex items-center space-x-3 flex-shrink-0"> <a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html"> <span class="text-2xl">🕸️</span><span class="font-bold text-lg hidden lg:inline">Graph Engineering</span> </a> <span class="text-neutral-600 hidden sm:inline">|</span> <a class="text-sky-400 hover:text-sky-300 text-sm font-medium hidden sm:inline" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">Arckhé</a> <span class="text-neutral-600 hidden sm:inline">-</span>  </div> <div class="flex items-center space-x-1"> <a class="px-2 sm:px-3 py-1.5 rounded-lg text-sm font-semibold text-emerald-400 bg-emerald-500/10" href="index.html"><span class="lg:hidden">T1</span><span class="hidden lg:inline">Fundamentals</span></a> <a class="px-2 sm:px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2/index.html"><span class="lg:hidden">T2</span><span class="hidden lg:inline">Loops</span></a> <a class="px-2 sm:px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="../trilha3/index.html"><span class="lg:hidden">T3</span><span class="hidden lg:inline">Comparison</span></a> <a class="px-2 sm:px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors" href="../trilha4/index.html"><span class="lg:hidden">T4</span><span class="hidden lg:inline">Practice</span></a> <a class="px-2 sm:px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors" href="../trilha5/index.html"><span class="lg:hidden">T5</span><span class="hidden lg:inline">Hands-on</span></a> <button class="hidden sm:inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-sm text-neutral-400 hover:text-neutral-100 transition-colors" data-arckhé-journey-open="" title="My journey" type="button"> <span aria-hidden="true">◷</span><span class="hidden xl:inline">Journey</span><span aria-hidden="true" class="ARCKHÉ-journey-badge hidden"></span> </button> <button aria-label="Toggle light/dark theme" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-1" id="theme-toggle"> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg> </button> </div> </div> </div> </nav> <nav aria-label="Navigation trail" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4"> <div class="flex items-center space-x-2 text-sm text-neutral-400"> <a class="hover:text-emerald-400" href="../../index.html">Start</a><span>/</span> <a class="hover:text-emerald-400" href="index.html">Track 1</a><span>/</span> <span class="text-emerald-400">Module 1.3</span> </div> </nav> <header class="bg-gradient-to-br from-emerald-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600" data-arckhé-module="1-3" data-arckhé-track="1"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <span class="inline-block px-3 py-1 bg-emerald-500/20 text-emerald-400 text-xs font-semibold rounded-full mb-4">MODULE 1.3</span> <h1 class="text-3xl sm:text-4xl font-bold mb-4">🧭 How to move through a graph</h1> <p class="text-lg text-neutral-400 max-w-3xl"> A static graph is useless. This module is the toolbox: how to traverse it, find the cheapest path, know what runs before what, how many can run in parallel, and how not to get stuck in a cycle. All of this comes up again <em>identical</em> in Track 4, with agents in place of nodes. </p> <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 max-w-2xl"> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">6</div><div class="text-xs text-neutral-400">Topics</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">40</div><div class="text-xs text-neutral-400">Minutes</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">Basic</div><div class="text-xs text-neutral-400">Level</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">Practical</div><div class="text-xs text-neutral-400">Type</div></div> </div> <div class="mt-6 max-w-2xl bg-dark-800 rounded-xl border border-dark-600 p-4"> <div class="flex items-center justify-between"> <span class="text-sm text-neutral-300 font-semibold">Progress in this module</span> <div aria-label="Module 1.3 progress" aria-valuemax="100" aria-valuemin="0" class="ARCKHÉ-meter text-sm" data-arckhé-meter="modulo:1-3" role="progressbar"> <span class="ARCKHÉ-meter-pct text-emerald-400 font-bold">0%</span><span class="ARCKHÉ-meter-count text-neutral-400 ml-2">0 of 6</span> </div> </div> </div> </div> </header> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12"> <div class="lg:grid lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-10"> <nav aria-label="Page index" class="hidden lg:block sticky top-24 self-start" data-arckhé-toc=""> <p class="text-sm text-neutral-400 mb-3">Section <span class="ARCKHÉ-toc-pos">1</span> of <span class="ARCKHÉ-toc-total">6</span></p> <ul class="space-y-1 text-sm"> <li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-emerald-400" href="#topico-1">1. Choose breadth or depth</a></li> <li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-emerald-400" href="#topico-2">2. Find the cheapest path</a></li> <li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-emerald-400" href="#topico-3">3. Discover the order</a></li> <li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-emerald-400" href="#topico-4">4. Account for parallelism</a></li> <li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-emerald-400" href="#topico-5">5. Escape the cycle</a></li> <li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-emerald-400" href="#topico-6">6. Write it in JSON</a></li> </ul> </nav> <main class="ARCKHÉ-prose" id="conteudo"> <section class="mb-16" data-arckhé-topic="modulo-1-3#topico-1" id="topico-1"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">1</span> <h2 class="text-2xl font-bold">🚶 Choose: breadth-first or depth-first traversal</h2> <button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-arckhé-doubt-toggle="" title="Mark this topic as a question" type="button"><span aria-hidden="true">?</span><span>I have a question</span></button> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m1-3-t1-p1"> <strong class="text-emerald-400">Traverse</strong> (or “traversing”) and visiting the nodes of a graph by following its edges. There are two basic ways to do this, and choosing between them isn’t a technical detail: it’s a strategic decision you’ll repeat with agents. </p> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">🆕</span> New here? BFS and DFS</h3> <ul class="space-y-2 text-neutral-300 text-sm"> <li><strong class="text-neutral-100">BFS</strong> (<em>breadth-first search</em>, breadth-first search): visits all the neighbors of a node before going deeper. Imagine exploring a building one floor at a time.</li> <li><strong class="text-neutral-100">DFS</strong> (<em>depth-first search</em>, depth-first search): chooses a path and follows it to the end before returning and trying another. Imagine walking down a hallway to the last door before turning back.</li> </ul> </div> <div class="rounded-2xl border border-emerald-500/30 bg-dark-900/40 p-3 sm:p-4 mb-4 overflow-hidden"> <svg aria-label="Side-by-side comparison of the same tree of nodes. On the left, breadth: nodes are numbered by level, first the top, then the entire middle row, then the entire bottom row. On the right, depth: numbering goes down an entire branch to the end before returning to visit the other branch." class="w-full h-auto" role="img" viewbox="0 0 1000 260"> <defs> <lineargradient id="m13a-grad" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#34d399"></stop><stop offset="1" stop-color="#10b981"></stop></lineargradient> <filter height="180%" id="m13a-glow" width="180%" x="-40%" y="-40%"><fegaussianblur result="b" stddeviation="1.8"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter> <pattern height="32" id="m13a-grid" patternunits="userSpaceOnUse" width="32"><circle cx="1.3" cy="1.3" fill="#10b981" opacity="0.12" r="1.3"></circle></pattern> </defs> <rect fill="url(#m13a-grid)" height="260" width="1000" x="0" y="0"></rect> <path d="M500,16 L500,244" opacity="0.4" stroke="#9ca3af" stroke-dasharray="9 9" stroke-width="1.5"></path> <text fill="#a7f3d0" font-family="Inter,sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="245" y="34">BREADTH (BFS) — level by level</text> <g fill="none" opacity="0.5" stroke="#34d399" stroke-width="1.8"> <path d="M245,86 L150,140"></path><path d="M245,86 L340,140"></path> <path d="M150,164 L100,208"></path><path d="M150,164 L200,208"></path> <path d="M340,164 L390,208"></path> </g> <g font-family="Inter,sans-serif" font-size="14" font-weight="600"> <g filter="url(#m13a-glow)"><circle cx="245" cy="64" fill="#0e2018" r="22" stroke="url(#m13a-grad)" stroke-width="2"></circle></g><text fill="#34d399" text-anchor="middle" x="245" y="70">1</text> <circle cx="150" cy="142" fill="#0e2018" r="22" stroke="#34d399" stroke-width="2"></circle><text fill="#a7f3d0" text-anchor="middle" x="150" y="148">2</text> <circle cx="340" cy="142" fill="#0e2018" r="22" stroke="#34d399" stroke-width="2"></circle><text fill="#a7f3d0" text-anchor="middle" x="340" y="148">3</text> <circle cx="100" cy="210" fill="#0e2018" r="22" stroke="#34d399" stroke-width="2"></circle><text fill="#a7f3d0" text-anchor="middle" x="100" y="216">4</text> <circle cx="200" cy="210" fill="#0e2018" r="22" stroke="#34d399" stroke-width="2"></circle><text fill="#a7f3d0" text-anchor="middle" x="200" y="216">5</text> <circle cx="390" cy="210" fill="#0e2018" r="22" stroke="#34d399" stroke-width="2"></circle><text fill="#a7f3d0" text-anchor="middle" x="390" y="216">6</text> </g> <text fill="#9ad6ff" font-family="Inter,sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="750" y="34">DEPTH (DFS) — corridor to the end</text> <g fill="none" opacity="0.5" stroke="#697B93" stroke-width="1.8"> <path d="M750,86 L655,140"></path><path d="M750,86 L845,140"></path> <path d="M655,164 L605,208"></path><path d="M655,164 L705,208"></path> <path d="M845,164 L895,208"></path> </g> <g font-family="Inter,sans-serif" font-size="14" font-weight="600"> <g filter="url(#m13a-glow)"><circle cx="750" cy="64" fill="#0e1b26" r="22" stroke="#697B93" stroke-width="2"></circle></g><text fill="#bfe6ff" text-anchor="middle" x="750" y="70">1</text> <circle cx="655" cy="142" fill="#0e1b26" r="22" stroke="#697B93" stroke-width="2"></circle><text fill="#bfe6ff" text-anchor="middle" x="655" y="148">2</text> <circle cx="845" cy="142" fill="#0e1b26" r="22" stroke="#697B93" stroke-width="2"></circle><text fill="#bfe6ff" text-anchor="middle" x="845" y="148">5</text> <circle cx="605" cy="210" fill="#0e1b26" r="22" stroke="#697B93" stroke-width="2"></circle><text fill="#bfe6ff" text-anchor="middle" x="605" y="216">3</text> <circle cx="705" cy="210" fill="#0e1b26" r="22" stroke="#697B93" stroke-width="2"></circle><text fill="#bfe6ff" text-anchor="middle" x="705" y="216">4</text> <circle cx="895" cy="210" fill="#0e1b26" r="22" stroke="#697B93" stroke-width="2"></circle><text fill="#bfe6ff" text-anchor="middle" x="895" y="216">6</text> </g> </svg> </div> <p class="text-sm text-neutral-400 mb-6"> <strong class="text-neutral-300">What to look at:</strong> e o <em>same</em> a graph of both sides — only the order of the numbers changes. In breadth, 4 and 5 only appear after the entire second level. In depth, 3 and 4 appear before the right branch is even touched. Neither is “better”: breadth finds the closest one first, depth finds <em>a</em> fast response. </p> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6"> <h4 class="font-bold text-emerald-400 mb-4">✓ Breadth works when</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>You want the closest / shortest (degrees of separation)</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>It’s better to scan many options superficially than to dive deep into one</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>With agents: “give me 8 different approaches, without going into depth”</span></li> </ul> </div> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6"> <h4 class="font-bold text-blue-400 mb-4">✓ Depth works when</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-blue-400">✓</span><span>Any valid solution will do, and you want to get there quickly</span></li> <li class="flex items-start space-x-2"><span class="text-blue-400">✓</span><span>The path only makes sense as a whole (you can’t evaluate it halfway through)</span></li> <li class="flex items-start space-x-2"><span class="text-blue-400">✓</span><span>With agents: “pursue this hypothesis all the way before switching”</span></li> </ul> </div> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">⚠️</span> The rule that prevents it from getting stuck</h3> <p class="text-neutral-300">Mark which nodes have already been visited. Without that, any cycle turns your traversal into an infinite loop—the algorithm keeps going back and forth between the same two nodes forever. It’s bug number 1 for anyone who writes a traversal by hand.</p> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6"> <h3 class="text-lg font-semibold text-emerald-400 mb-4">Key concepts</h3> <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"> <div class="bg-dark-700/50 rounded-lg p-4"><div class="text-emerald-400 font-semibold text-sm mb-1">BFS</div><p class="text-xs text-neutral-400">One step at a time</p></div> <div class="bg-dark-700/50 rounded-lg p-4"><div class="text-emerald-400 font-semibold text-sm mb-1">DFS</div><p class="text-xs text-neutral-400">Corridor to the end</p></div> <div class="bg-dark-700/50 rounded-lg p-4"><div class="text-emerald-400 font-semibold text-sm mb-1">Visited</div><p class="text-xs text-neutral-400">Without marking it, the cycle gets stuck</p></div> <div class="bg-dark-700/50 rounded-lg p-4"><div class="text-emerald-400 font-semibold text-sm mb-1">Becomes a strategy</div><p class="text-xs text-neutral-400">Breadth or depth, with agents</p></div> </div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/30 transition-colors" data-arckhé-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Mark as read</span></button> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-1-3#topico-2" id="topico-2"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">2</span> <h2 class="text-2xl font-bold">🛣️ Find the cheap path (not the shortest one)</h2> <button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-arckhé-doubt-toggle="" title="Mark this topic as a question" type="button"><span aria-hidden="true">?</span><span>I have a question</span></button> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m1-3-t2-p1"> “Shortest path” almost always means <strong>lowest total weight</strong>, not fewer hops. Those are different things, and confusing them costs money. A path with 2 expensive edges can be worse than one with 5 cheap edges. </p> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m1-3-t2-p2"> In the morning routine from the previous module, this became obvious: the shortcut had <em>fewer</em> in nodes and also cost less. But change the weight to “risk” and the picture flips — the shortcut may be the shortest path and the most dangerous at the same time. <strong class="text-emerald-400">The weight you choose defines what is “best.”</strong> </p> <div class="space-y-6 mb-6"> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">1</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"> <h4 class="font-semibold text-white mb-2">Choose the weight before optimizing</h4> <p class="text-neutral-300 text-sm">Tokens? Latency? Risk? Confidence? Each choice produces a different optimal route. Optimizing without stating the weights is optimizing in the dark.</p> </div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">2</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"> <h4 class="font-semibold text-white mb-2">Weight can change during execution</h4> <p class="text-neutral-300 text-sm">An API’s latency rises, a model gets congested, prices change. An optimal route calculated once becomes a guess after a while.</p> </div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">3</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"> <h4 class="font-semibold text-white mb-2">More than one weight at the same time</h4> <p class="text-neutral-300 text-sm">When you want something cheap <em>e</em> reliable, there is no “the” best — only trade-offs. And then you’re already at the problem Track 2 calls “one metric is never enough.”</p> </div> </div> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6"> <h3 class="text-lg font-semibold text-emerald-400 mb-4">Key concepts</h3> <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"> <div class="bg-dark-700/50 rounded-lg p-4"><div class="text-emerald-400 font-semibold text-sm mb-1">Short ≠ cheap</div><p class="text-xs text-neutral-400">Count weight, not hops</p></div> <div class="bg-dark-700/50 rounded-lg p-4"><div class="text-emerald-400 font-semibold text-sm mb-1">The weight defines the optimum</div><p class="text-xs text-neutral-400">Declare it in advance</p></div> <div class="bg-dark-700/50 rounded-lg p-4"><div class="text-emerald-400 font-semibold text-sm mb-1">Dynamic weight</div><p class="text-xs text-neutral-400">Routes age</p></div> <div class="bg-dark-700/50 rounded-lg p-4"><div class="text-emerald-400 font-semibold text-sm mb-1">Multi-weight</div><p class="text-xs text-neutral-400">Turns into a trade-off, not an optimum</p></div> </div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/30 transition-colors" data-arckhé-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Mark as read</span></button> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-1-3#topico-3" id="topico-3"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">3</span> <h2 class="text-2xl font-bold">📋 Discover the topological order</h2> <button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-arckhé-doubt-toggle="" title="Mark this topic as a question" type="button"><span aria-hidden="true">?</span><span>I have a question</span></button> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m1-3-t3-p1"> <strong class="text-emerald-400">Topological order</strong> is a valid execution order in a DAG: nothing appears before anything it depends on. That's what the <code class="text-emerald-400">make</code> calculates, which is what your CI calculates — and what your agent graph orchestrator will calculate. </p> <div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-emerald-400 mb-4 flex items-center"><span class="mr-2">🎯</span> Two practical consequences</h3> <ul class="space-y-2 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>There isn't just one order.</strong> Several queues may be valid. That’s good: it means there’s flexibility—and that flexibility is exactly where parallelism can happen.</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>If you can't order them, there's a cycle.</strong> The algorithm gets stuck, and that’s a <em>diagnosis</em>, not a bug: it just showed you a circular dependency you hadn’t noticed.</span></li> </ul> </div> <div class="bg-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-emerald-400 mb-2 flex items-center"><span class="mr-2">🧪</span> Practical example: order your graph and detect cycles</h3> <p class="text-sm text-neutral-400 mb-4"><strong class="text-neutral-300">Objective:</strong> given a dependency graph, get the execution order — and receive a clear error if there’s a cycle. Paste it into the browser console (F12) or run it in Node.</p> <div class="code-box bg-dark-900 rounded-lg border border-dark-600 p-4 mb-4 overflow-x-auto"> <pre class="text-sm text-neutral-300">// grafo: no -&gt; lista de quem DEPENDE dele (roda depois)
 const dep = {
   "pesquisar": ["escrever"],
   "escrever":  ["revisar"],
@@ -382,151 +113,7 @@ function ordenar(g) {
   return saida;
 }
 
-console.log("ordem final:", ordenar(dep).join(" → "));</pre>
-</div>
-<div class="bg-dark-700/50 rounded-lg p-4">
-<p class="text-sm text-neutral-300"><strong class="text-emerald-400">How to verify:</strong> the first line should say
-        <code class="text-emerald-400">rodam em PARALELO agora: pesquisar, coletar_dados</code> — the two without dependencies.
-        Then <code class="text-emerald-400">escrever</code>, then <code class="text-emerald-400">revisar</code>.
-        Now <strong>force a cycle</strong>: add <code class="text-emerald-400">"revisar": ["pesquisar"]</code> and run it again — it should trigger the CYCLE error.
-        If it does, you just implemented circular dependency detection.</p>
-<p class="text-sm text-neutral-400 mt-3"><strong class="text-neutral-300">Switch:</strong> the names by <code class="text-emerald-400">&lt;as etapas do seu processo&gt;</code>. The lines that “RUN IN PARALLEL” are your allocation plan.</p>
-</div>
-</div>
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
-<h3 class="text-lg font-semibold text-emerald-400 mb-4">Key concepts</h3>
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-<div class="bg-dark-700/50 rounded-lg p-4"><div class="text-emerald-400 font-semibold text-sm mb-1">Valid queue</div><p class="text-xs text-neutral-400">No one before your dependency</p></div>
-<div class="bg-dark-700/50 rounded-lg p-4"><div class="text-emerald-400 font-semibold text-sm mb-1">It's not the only one</div><p class="text-xs text-neutral-400">Several orderings work</p></div>
-<div class="bg-dark-700/50 rounded-lg p-4"><div class="text-emerald-400 font-semibold text-sm mb-1">In-degree</div><p class="text-xs text-neutral-400">Zero = ready to run</p></div>
-<div class="bg-dark-700/50 rounded-lg p-4"><div class="text-emerald-400 font-semibold text-sm mb-1">Failure = cycle</div><p class="text-xs text-neutral-400">Diagnosis, not a bug</p></div>
-</div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Mark as read</span></button>
-</div>
-</section>
-<!-- TOPICO 4 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-1-3#topico-4" id="topico-4">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">4</span>
-<h2 class="text-2xl font-bold">⚡ Count the Actual Parallelism</h2>
-<button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Mark this topic as a question" type="button"><span aria-hidden="true">?</span><span>I have a question</span></button>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m1-3-t4-p1">
-      The previous script already printed the answer: each line “run in PARALLEL now” is a <strong class="text-emerald-400">level</strong> of the graph,
-      and the size of that line is how many workers fit at that point. This applies equally to people and agents.
-      Launching 20 agents in a graph that only allows 3 nodes at a time doesn’t speed anything up—it just wastes resources.
-    </p>
-<div class="rounded-2xl border border-emerald-500/30 bg-dark-900/40 p-3 sm:p-4 mb-4 overflow-hidden">
-<svg aria-label="Three horizontal bands representing execution levels. Level 1 has two nodes side by side, marked capacity 2. Level 2 has three nodes, marked capacity 3. Level 3 has just one node, marked capacity 1, bottleneck. Arrows descend from one level to the next." class="w-full h-auto" role="img" viewbox="0 0 1000 280">
-<defs>
-<lineargradient id="m13b-grad" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#34d399"></stop><stop offset="1" stop-color="#10b981"></stop></lineargradient>
-<filter height="180%" id="m13b-glow" width="180%" x="-40%" y="-40%"><fegaussianblur result="b" stddeviation="1.8"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter>
-<pattern height="32" id="m13b-grid" patternunits="userSpaceOnUse" width="32"><circle cx="1.3" cy="1.3" fill="#10b981" opacity="0.12" r="1.3"></circle></pattern>
-<marker id="m13b-ah" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#34d399"></path></marker>
-</defs>
-<rect fill="url(#m13b-grid)" height="280" width="1000" x="0" y="0"></rect>
-<text fill="#a7f3d0" font-family="Inter,sans-serif" font-size="13" font-weight="600" x="90" y="52">level 1 — 2 fit</text>
-<text fill="#a7f3d0" font-family="Inter,sans-serif" font-size="13" font-weight="600" x="90" y="152">level 2 — 3 fit</text>
-<text fill="#fca5a5" font-family="Inter,sans-serif" font-size="13" font-weight="600" x="90" y="252">level 3 — fits 1 (bottleneck)</text>
-<g fill="none" opacity="0.45" stroke="#34d399" stroke-width="1.8">
-<path d="M420,62 L470,104" marker-end="url(#m13b-ah)"></path><path d="M560,62 L620,104" marker-end="url(#m13b-ah)"></path>
-<path d="M470,162 L640,204" marker-end="url(#m13b-ah)"></path><path d="M620,162 L660,204" marker-end="url(#m13b-ah)"></path><path d="M770,162 L700,204" marker-end="url(#m13b-ah)"></path>
-</g>
-<g font-family="Inter,sans-serif" font-size="12.5" font-weight="600">
-<rect fill="#0e1b26" height="38" rx="11" stroke="#697B93" stroke-width="2" width="120" x="360" y="24"></rect><text fill="#bfe6ff" text-anchor="middle" x="420" y="49">A</text>
-<rect fill="#0e1b26" height="38" rx="11" stroke="#697B93" stroke-width="2" width="120" x="500" y="24"></rect><text fill="#bfe6ff" text-anchor="middle" x="560" y="49">B</text>
-<rect fill="#0e1b26" height="38" rx="11" stroke="#697B93" stroke-width="2" width="120" x="410" y="124"></rect><text fill="#bfe6ff" text-anchor="middle" x="470" y="149">C</text>
-<rect fill="#0e1b26" height="38" rx="11" stroke="#697B93" stroke-width="2" width="120" x="560" y="124"></rect><text fill="#bfe6ff" text-anchor="middle" x="620" y="149">D</text>
-<rect fill="#0e1b26" height="38" rx="11" stroke="#697B93" stroke-width="2" width="120" x="710" y="124"></rect><text fill="#bfe6ff" text-anchor="middle" x="770" y="149">E</text>
-<g filter="url(#m13b-glow)"><rect fill="#0e2018" height="38" rx="11" stroke="url(#m13b-grad)" stroke-width="2" width="120" x="610" y="204"></rect></g>
-<text fill="#34d399" text-anchor="middle" x="670" y="229">join</text>
-</g>
-<text fill="#a7f3d0" font-family="Inter,sans-serif" font-size="12.5" text-anchor="middle" x="500" y="272">the width of each level = how many agents make sense at that moment</text>
-</svg>
-</div>
-<p class="text-sm text-neutral-400 mb-6">
-<strong class="text-neutral-300">What to look at:</strong> the three bands have different widths — 2, 3, and 1.
-      The last level (“combine”) is a <strong>bottleneck</strong>: no matter how many agents you have, only one passes through there at a time.
-      This pattern—branching into several, then narrowing to one—is the <em>fan-out / fan-in</em> that Track 4 will name.
-    </p>
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
-<h3 class="text-lg font-semibold text-emerald-400 mb-4">Key concepts</h3>
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-<div class="bg-dark-700/50 rounded-lg p-4"><div class="text-emerald-400 font-semibold text-sm mb-1">Level</div><p class="text-xs text-neutral-400">Who’s ready at the same time</p></div>
-<div class="bg-dark-700/50 rounded-lg p-4"><div class="text-emerald-400 font-semibold text-sm mb-1">Breadth</div><p class="text-xs text-neutral-400">Worker cap</p></div>
-<div class="bg-dark-700/50 rounded-lg p-4"><div class="text-emerald-400 font-semibold text-sm mb-1">Bottleneck</div><p class="text-xs text-neutral-400">Width level 1</p></div>
-<div class="bg-dark-700/50 rounded-lg p-4"><div class="text-emerald-400 font-semibold text-sm mb-1">Fan-out / fan-in</div><p class="text-xs text-neutral-400">Splits, then joins</p></div>
-</div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Mark as read</span></button>
-</div>
-</section>
-<!-- TOPICO 5 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-1-3#topico-5" id="topico-5">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">5</span>
-<h2 class="text-2xl font-bold">🌀 Escape the cycle: limits, progress, human oversight</h2>
-<button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Mark this topic as a question" type="button"><span aria-hidden="true">?</span><span>I have a question</span></button>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m1-3-t5-p1">
-      A cycle isn't a defect — it's what lets you repeat work until it's good. The defect is a cycle <em>no output</em>.
-      There are exactly three types of output, and every cycle you draw needs at least one of them written beside it.
-    </p>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-<div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
-<h4 class="font-bold text-emerald-400 mb-4">✓ Legitimate outputs</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span><strong>Cap:</strong> “at most 5 rounds”—crude, but it always stops</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span><strong>Progress criterion:</strong> “if two consecutive rounds don’t improve, give up”</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span><strong>Human:</strong> “after N rounds, ask someone”</span></li>
-</ul>
-</div>
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-<h4 class="font-bold text-red-400 mb-4">✗ False outputs</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>“It stops when it’s good”—who decides what’s good?</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>“The model knows when to stop”—it doesn’t, and the bill comes due</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Mutual deadlock: A waits for B, B waits for A, and no one moves</span></li>
-</ul>
-</div>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Practical tip</h3>
-<p class="text-neutral-300">Use all three together, in layers: progress criteria as the output <em>normal</em>, a ceiling as a safety net, and a human as the final authority. The ceiling alone is wasteful (it runs 5 times even when 2 would do); the criterion alone is risky (if the measurement breaks, it never triggers).</p>
-</div>
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
-<h3 class="text-lg font-semibold text-emerald-400 mb-4">Key concepts</h3>
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-<div class="bg-dark-700/50 rounded-lg p-4"><div class="text-emerald-400 font-semibold text-sm mb-1">A cycle is useful</div><p class="text-xs text-neutral-400">Repeat until it works</p></div>
-<div class="bg-dark-700/50 rounded-lg p-4"><div class="text-emerald-400 font-semibold text-sm mb-1">Cap</div><p class="text-xs text-neutral-400">Safety net</p></div>
-<div class="bg-dark-700/50 rounded-lg p-4"><div class="text-emerald-400 font-semibold text-sm mb-1">Progress</div><p class="text-xs text-neutral-400">Normal output</p></div>
-<div class="bg-dark-700/50 rounded-lg p-4"><div class="text-emerald-400 font-semibold text-sm mb-1">Deadlock</div><p class="text-xs text-neutral-400">Mutual waiting brings everything to a halt</p></div>
-</div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Mark as read</span></button>
-</div>
-</section>
-<!-- TOPICO 6 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-1-3#topico-6" id="topico-6">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">6</span>
-<h2 class="text-2xl font-bold">🔍 Write it in JSON: the format the orchestrator reads</h2>
-<button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Mark this topic as a question" type="button"><span aria-hidden="true">?</span><span>I have a question</span></button>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m1-3-t6-p1">
-      In practice, a graph is a dictionary: for each node, the list of neighbors. This is called
-      <strong class="text-emerald-400">adjacency list</strong> and handles 95% of cases.
-      The trick for agents is simple: in addition to the neighbors, store <em>the node data</em> — model, tools, prompt, cost limit. That’s what turns an ordinary graph into an agentic graph <strong>agentic</strong>.
-    </p>
-<div class="bg-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-emerald-400 mb-2 flex items-center"><span class="mr-2">🧪</span> Practical example: the skeleton you'll reuse through the end of the course</h3>
-<p class="text-sm text-neutral-400 mb-4"><strong class="text-neutral-300">Objective:</strong> have a file <code class="text-emerald-400">grafo.json</code> that describes nodes (with agent config) and edges (with conditions). Save as <code class="text-emerald-400">grafo.json</code> in your project folder.</p>
-<div class="code-box bg-dark-900 rounded-lg border border-dark-600 p-4 mb-4 overflow-x-auto">
-<pre class="text-sm text-neutral-300">{
+console.log("ordem final:", ordenar(dep).join(" → "));</pre> </div> <div class="bg-dark-700/50 rounded-lg p-4"> <p class="text-sm text-neutral-300"><strong class="text-emerald-400">How to verify:</strong> the first line should say <code class="text-emerald-400">rodam em PARALELO agora: pesquisar, coletar_dados</code> — the two without dependencies. Then <code class="text-emerald-400">escrever</code>, then <code class="text-emerald-400">revisar</code>. Now <strong>force a cycle</strong>: add <code class="text-emerald-400">"revisar": ["pesquisar"]</code> and run it again — it should trigger the CYCLE error. If it does, you just implemented circular dependency detection.</p> <p class="text-sm text-neutral-400 mt-3"><strong class="text-neutral-300">Switch:</strong> the names by <code class="text-emerald-400">&lt;as etapas do seu processo&gt;</code>. The lines that “RUN IN PARALLEL” are your allocation plan.</p> </div> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6"> <h3 class="text-lg font-semibold text-emerald-400 mb-4">Key concepts</h3> <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"> <div class="bg-dark-700/50 rounded-lg p-4"><div class="text-emerald-400 font-semibold text-sm mb-1">Valid queue</div><p class="text-xs text-neutral-400">No one before your dependency</p></div> <div class="bg-dark-700/50 rounded-lg p-4"><div class="text-emerald-400 font-semibold text-sm mb-1">It's not the only one</div><p class="text-xs text-neutral-400">Several orderings work</p></div> <div class="bg-dark-700/50 rounded-lg p-4"><div class="text-emerald-400 font-semibold text-sm mb-1">In-degree</div><p class="text-xs text-neutral-400">Zero = ready to run</p></div> <div class="bg-dark-700/50 rounded-lg p-4"><div class="text-emerald-400 font-semibold text-sm mb-1">Failure = cycle</div><p class="text-xs text-neutral-400">Diagnosis, not a bug</p></div> </div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/30 transition-colors" data-arckhé-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Mark as read</span></button> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-1-3#topico-4" id="topico-4"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">4</span> <h2 class="text-2xl font-bold">⚡ Count the Actual Parallelism</h2> <button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-arckhé-doubt-toggle="" title="Mark this topic as a question" type="button"><span aria-hidden="true">?</span><span>I have a question</span></button> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m1-3-t4-p1"> The previous script already printed the answer: each line “run in PARALLEL now” is a <strong class="text-emerald-400">level</strong> of the graph, and the size of that line is how many workers fit at that point. This applies equally to people and agents. Launching 20 agents in a graph that only allows 3 nodes at a time doesn’t speed anything up—it just wastes resources. </p> <div class="rounded-2xl border border-emerald-500/30 bg-dark-900/40 p-3 sm:p-4 mb-4 overflow-hidden"> <svg aria-label="Three horizontal bands representing execution levels. Level 1 has two nodes side by side, marked capacity 2. Level 2 has three nodes, marked capacity 3. Level 3 has just one node, marked capacity 1, bottleneck. Arrows descend from one level to the next." class="w-full h-auto" role="img" viewbox="0 0 1000 280"> <defs> <lineargradient id="m13b-grad" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#34d399"></stop><stop offset="1" stop-color="#10b981"></stop></lineargradient> <filter height="180%" id="m13b-glow" width="180%" x="-40%" y="-40%"><fegaussianblur result="b" stddeviation="1.8"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter> <pattern height="32" id="m13b-grid" patternunits="userSpaceOnUse" width="32"><circle cx="1.3" cy="1.3" fill="#10b981" opacity="0.12" r="1.3"></circle></pattern> <marker id="m13b-ah" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#34d399"></path></marker> </defs> <rect fill="url(#m13b-grid)" height="280" width="1000" x="0" y="0"></rect> <text fill="#a7f3d0" font-family="Inter,sans-serif" font-size="13" font-weight="600" x="90" y="52">level 1 — 2 fit</text> <text fill="#a7f3d0" font-family="Inter,sans-serif" font-size="13" font-weight="600" x="90" y="152">level 2 — 3 fit</text> <text fill="#fca5a5" font-family="Inter,sans-serif" font-size="13" font-weight="600" x="90" y="252">level 3 — fits 1 (bottleneck)</text> <g fill="none" opacity="0.45" stroke="#34d399" stroke-width="1.8"> <path d="M420,62 L470,104" marker-end="url(#m13b-ah)"></path><path d="M560,62 L620,104" marker-end="url(#m13b-ah)"></path> <path d="M470,162 L640,204" marker-end="url(#m13b-ah)"></path><path d="M620,162 L660,204" marker-end="url(#m13b-ah)"></path><path d="M770,162 L700,204" marker-end="url(#m13b-ah)"></path> </g> <g font-family="Inter,sans-serif" font-size="12.5" font-weight="600"> <rect fill="#0e1b26" height="38" rx="11" stroke="#697B93" stroke-width="2" width="120" x="360" y="24"></rect><text fill="#bfe6ff" text-anchor="middle" x="420" y="49">A</text> <rect fill="#0e1b26" height="38" rx="11" stroke="#697B93" stroke-width="2" width="120" x="500" y="24"></rect><text fill="#bfe6ff" text-anchor="middle" x="560" y="49">B</text> <rect fill="#0e1b26" height="38" rx="11" stroke="#697B93" stroke-width="2" width="120" x="410" y="124"></rect><text fill="#bfe6ff" text-anchor="middle" x="470" y="149">C</text> <rect fill="#0e1b26" height="38" rx="11" stroke="#697B93" stroke-width="2" width="120" x="560" y="124"></rect><text fill="#bfe6ff" text-anchor="middle" x="620" y="149">D</text> <rect fill="#0e1b26" height="38" rx="11" stroke="#697B93" stroke-width="2" width="120" x="710" y="124"></rect><text fill="#bfe6ff" text-anchor="middle" x="770" y="149">E</text> <g filter="url(#m13b-glow)"><rect fill="#0e2018" height="38" rx="11" stroke="url(#m13b-grad)" stroke-width="2" width="120" x="610" y="204"></rect></g> <text fill="#34d399" text-anchor="middle" x="670" y="229">join</text> </g> <text fill="#a7f3d0" font-family="Inter,sans-serif" font-size="12.5" text-anchor="middle" x="500" y="272">the width of each level = how many agents make sense at that moment</text> </svg> </div> <p class="text-sm text-neutral-400 mb-6"> <strong class="text-neutral-300">What to look at:</strong> the three bands have different widths — 2, 3, and 1. The last level (“combine”) is a <strong>bottleneck</strong>: no matter how many agents you have, only one passes through there at a time. This pattern—branching into several, then narrowing to one—is the <em>fan-out / fan-in</em> that Track 4 will name. </p> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6"> <h3 class="text-lg font-semibold text-emerald-400 mb-4">Key concepts</h3> <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"> <div class="bg-dark-700/50 rounded-lg p-4"><div class="text-emerald-400 font-semibold text-sm mb-1">Level</div><p class="text-xs text-neutral-400">Who’s ready at the same time</p></div> <div class="bg-dark-700/50 rounded-lg p-4"><div class="text-emerald-400 font-semibold text-sm mb-1">Breadth</div><p class="text-xs text-neutral-400">Worker cap</p></div> <div class="bg-dark-700/50 rounded-lg p-4"><div class="text-emerald-400 font-semibold text-sm mb-1">Bottleneck</div><p class="text-xs text-neutral-400">Width level 1</p></div> <div class="bg-dark-700/50 rounded-lg p-4"><div class="text-emerald-400 font-semibold text-sm mb-1">Fan-out / fan-in</div><p class="text-xs text-neutral-400">Splits, then joins</p></div> </div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/30 transition-colors" data-arckhé-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Mark as read</span></button> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-1-3#topico-5" id="topico-5"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">5</span> <h2 class="text-2xl font-bold">🌀 Escape the cycle: limits, progress, human oversight</h2> <button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-arckhé-doubt-toggle="" title="Mark this topic as a question" type="button"><span aria-hidden="true">?</span><span>I have a question</span></button> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m1-3-t5-p1"> A cycle isn't a defect — it's what lets you repeat work until it's good. The defect is a cycle <em>no output</em>. There are exactly three types of output, and every cycle you draw needs at least one of them written beside it. </p> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6"> <h4 class="font-bold text-emerald-400 mb-4">✓ Legitimate outputs</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span><strong>Cap:</strong> “at most 5 rounds”—crude, but it always stops</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span><strong>Progress criterion:</strong> “if two consecutive rounds don’t improve, give up”</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span><strong>Human:</strong> “after N rounds, ask someone”</span></li> </ul> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ False outputs</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>“It stops when it’s good”—who decides what’s good?</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>“The model knows when to stop”—it doesn’t, and the bill comes due</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Mutual deadlock: A waits for B, B waits for A, and no one moves</span></li> </ul> </div> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Practical tip</h3> <p class="text-neutral-300">Use all three together, in layers: progress criteria as the output <em>normal</em>, a ceiling as a safety net, and a human as the final authority. The ceiling alone is wasteful (it runs 5 times even when 2 would do); the criterion alone is risky (if the measurement breaks, it never triggers).</p> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6"> <h3 class="text-lg font-semibold text-emerald-400 mb-4">Key concepts</h3> <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"> <div class="bg-dark-700/50 rounded-lg p-4"><div class="text-emerald-400 font-semibold text-sm mb-1">A cycle is useful</div><p class="text-xs text-neutral-400">Repeat until it works</p></div> <div class="bg-dark-700/50 rounded-lg p-4"><div class="text-emerald-400 font-semibold text-sm mb-1">Cap</div><p class="text-xs text-neutral-400">Safety net</p></div> <div class="bg-dark-700/50 rounded-lg p-4"><div class="text-emerald-400 font-semibold text-sm mb-1">Progress</div><p class="text-xs text-neutral-400">Normal output</p></div> <div class="bg-dark-700/50 rounded-lg p-4"><div class="text-emerald-400 font-semibold text-sm mb-1">Deadlock</div><p class="text-xs text-neutral-400">Mutual waiting brings everything to a halt</p></div> </div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/30 transition-colors" data-arckhé-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Mark as read</span></button> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-1-3#topico-6" id="topico-6"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">6</span> <h2 class="text-2xl font-bold">🔍 Write it in JSON: the format the orchestrator reads</h2> <button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-arckhé-doubt-toggle="" title="Mark this topic as a question" type="button"><span aria-hidden="true">?</span><span>I have a question</span></button> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m1-3-t6-p1"> In practice, a graph is a dictionary: for each node, the list of neighbors. This is called <strong class="text-emerald-400">adjacency list</strong> and handles 95% of cases. The trick for agents is simple: in addition to the neighbors, store <em>the node data</em> — model, tools, prompt, cost limit. That’s what turns an ordinary graph into an agentic graph <strong>agentic</strong>. </p> <div class="bg-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-emerald-400 mb-2 flex items-center"><span class="mr-2">🧪</span> Practical example: the skeleton you'll reuse through the end of the course</h3> <p class="text-sm text-neutral-400 mb-4"><strong class="text-neutral-300">Objective:</strong> have a file <code class="text-emerald-400">grafo.json</code> that describes nodes (with agent config) and edges (with conditions). Save as <code class="text-emerald-400">grafo.json</code> in your project folder.</p> <div class="code-box bg-dark-900 rounded-lg border border-dark-600 p-4 mb-4 overflow-x-auto"> <pre class="text-sm text-neutral-300">{
   "nos": {
     "pesquisar": {
       "papel": "Levanta fontes sobre &lt;o tema&gt; e resume em notas curtas",
@@ -555,75 +142,7 @@ console.log("ordem final:", ordenar(dep).join(" → "));</pre>
       "max_voltas": 2 },
     { "de": "revisar",   "para": "FIM",      "quando": "aprovado == true" }
   ]
-}</pre>
-</div>
-<div class="bg-dark-700/50 rounded-lg p-4">
-<p class="text-sm text-neutral-300"><strong class="text-emerald-400">How to verify:</strong> four checks, all visual —
-        (1) the JSON is valid (paste it into any validator or run <code class="text-emerald-400">JSON.parse</code>);
-        (2) there is at least <strong>a</strong> edge with <code class="text-emerald-400">quando</code> different from <code class="text-emerald-400">"sempre"</code> — otherwise you wrote a queue, not a graph;
-        (3) every back edge has <code class="text-emerald-400">max_voltas</code> — and it’s the stopping condition from topic 5;
-        (4) there is a path to <code class="text-emerald-400">"FIM"</code>. If any of the four is missing, the graph has a real defect.</p>
-<p class="text-sm text-neutral-400 mt-3"><strong class="text-neutral-300">Switch:</strong> everything between <code class="text-emerald-400">&lt; &gt;</code>. Save this file—the course's Track 5 will turn it into code you can run.</p>
-</div>
-</div>
-<div class="ARCKHÉ-check mt-8 bg-dark-800 border border-dark-600 rounded-xl p-6 mb-6" data-ARCKHÉ-check="modulo-1-3#q1">
-<p class="font-medium mb-4">Quick check: Your topological sorting algorithm stalls and can't produce the sequence. What does that mean?</p>
-<div class="ARCKHÉ-check-options space-y-2">
-<button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-check-option="0" type="button">The graph is too large and there isn’t enough memory</button>
-<button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-check-option="1" type="button">There is a circular dependency — a cycle in the graph</button>
-<button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-check-option="2" type="button">The edge weights weren't defined</button>
-</div>
-<div aria-live="polite" class="mt-4 text-sm" data-ARCKHÉ-check-feedback="" role="status"></div>
-</div>
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
-<h3 class="text-lg font-semibold text-emerald-400 mb-4">Key concepts</h3>
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-<div class="bg-dark-700/50 rounded-lg p-4"><div class="text-emerald-400 font-semibold text-sm mb-1">Adjacency list</div><p class="text-xs text-neutral-400">Node → neighbors</p></div>
-<div class="bg-dark-700/50 rounded-lg p-4"><div class="text-emerald-400 font-semibold text-sm mb-1">Data in the node</div><p class="text-xs text-neutral-400">Model, tools, ceiling</p></div>
-<div class="bg-dark-700/50 rounded-lg p-4"><div class="text-emerald-400 font-semibold text-sm mb-1">Condition on the edge</div><p class="text-xs text-neutral-400">Without it, it’s just a queue</p></div>
-<div class="bg-dark-700/50 rounded-lg p-4"><div class="text-emerald-400 font-semibold text-sm mb-1">No framework</div><p class="text-xs text-neutral-400">JSON is enough to get started</p></div>
-</div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Mark as read</span></button>
-</div>
-</section>
-<section class="mb-12">
-<div class="bg-gradient-to-br from-emerald-900/40 via-dark-800 to-dark-800 rounded-xl border border-emerald-500/30 p-8">
-<h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">📌</span> Module Summary</h2>
-<div class="space-y-4 mb-8">
-<div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">Breadth x depth</strong><span class="text-neutral-400"> — scan shallowly or pursue deeply; always mark visited nodes.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">Short ≠ cheap</strong><span class="text-neutral-400"> — the weight you choose defines what “better” means.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">Topological order</strong><span class="text-neutral-400"> — the execution queue; if it fails, you’ve found a cycle.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">Level breadth = real parallelism</strong><span class="text-neutral-400"> — and the bottleneck is a width-1 level.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">Every cycle needs an exit</strong><span class="text-neutral-400"> — a limit, progress criterion, and human oversight, in layers.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">JSON is enough</strong><span class="text-neutral-400"> — node with agent config + edge with condition = agentic graph.</span></div></div>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-4 mb-8">
-<h3 class="font-semibold text-emerald-400 mb-2">Next track:</h3>
-<p class="text-neutral-300">Track 2 — Loop Engineering: the anatomy of the cycle, why the verifier is the bottleneck, and the four structural ways a loop can betray you.</p>
-</div>
-<div class="flex flex-col sm:flex-row gap-4">
-<a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="modulo-1-2.html">← Previous Module</a>
-<a class="flex-1 text-center px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-500 transition-colors" href="../trilha2/index.html">Track 2: Loop Engineering →</a>
-</div>
-</div>
-</section>
-</main>
-</div>
-</div>
-<footer class="border-t border-dark-600 py-8 mt-16">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-<p>Graph Engineering — From Loops to Graphs · ARCKHÉ 2026</p>
-<p class="mt-2">
-<a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">ARCKHÉ AI</a>
-<span class="text-neutral-600 mx-1">-</span>
-<a class="text-amber-700 hover:text-amber-600 dark:text-slate-300 dark:hover:text-slate-200" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">PRO</a>
-</p>
-</div>
-</footer>
-<script>
-  function toggleTopic(button) {
+}</pre> </div> <div class="bg-dark-700/50 rounded-lg p-4"> <p class="text-sm text-neutral-300"><strong class="text-emerald-400">How to verify:</strong> four checks, all visual — (1) the JSON is valid (paste it into any validator or run <code class="text-emerald-400">JSON.parse</code>); (2) there is at least <strong>a</strong> edge with <code class="text-emerald-400">quando</code> different from <code class="text-emerald-400">"sempre"</code> — otherwise you wrote a queue, not a graph; (3) every back edge has <code class="text-emerald-400">max_voltas</code> — and it’s the stopping condition from topic 5; (4) there is a path to <code class="text-emerald-400">"FIM"</code>. If any of the four is missing, the graph has a real defect.</p> <p class="text-sm text-neutral-400 mt-3"><strong class="text-neutral-300">Switch:</strong> everything between <code class="text-emerald-400">&lt; &gt;</code>. Save this file—the course's Track 5 will turn it into code you can run.</p> </div> </div> <div class="ARCKHÉ-check mt-8 bg-dark-800 border border-dark-600 rounded-xl p-6 mb-6" data-arckhé-check="modulo-1-3#q1"> <p class="font-medium mb-4">Quick check: Your topological sorting algorithm stalls and can't produce the sequence. What does that mean?</p> <div class="ARCKHÉ-check-options space-y-2"> <button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-arckhé-check-option="0" type="button">The graph is too large and there isn’t enough memory</button> <button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-arckhé-check-option="1" type="button">There is a circular dependency — a cycle in the graph</button> <button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-arckhé-check-option="2" type="button">The edge weights weren't defined</button> </div> <div aria-live="polite" class="mt-4 text-sm" data-arckhé-check-feedback="" role="status"></div> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6"> <h3 class="text-lg font-semibold text-emerald-400 mb-4">Key concepts</h3> <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"> <div class="bg-dark-700/50 rounded-lg p-4"><div class="text-emerald-400 font-semibold text-sm mb-1">Adjacency list</div><p class="text-xs text-neutral-400">Node → neighbors</p></div> <div class="bg-dark-700/50 rounded-lg p-4"><div class="text-emerald-400 font-semibold text-sm mb-1">Data in the node</div><p class="text-xs text-neutral-400">Model, tools, ceiling</p></div> <div class="bg-dark-700/50 rounded-lg p-4"><div class="text-emerald-400 font-semibold text-sm mb-1">Condition on the edge</div><p class="text-xs text-neutral-400">Without it, it’s just a queue</p></div> <div class="bg-dark-700/50 rounded-lg p-4"><div class="text-emerald-400 font-semibold text-sm mb-1">No framework</div><p class="text-xs text-neutral-400">JSON is enough to get started</p></div> </div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/30 transition-colors" data-arckhé-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Mark as read</span></button> </div> </section> <section class="mb-12"> <div class="bg-gradient-to-br from-emerald-900/40 via-dark-800 to-dark-800 rounded-xl border border-emerald-500/30 p-8"> <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">📌</span> Module Summary</h2> <div class="space-y-4 mb-8"> <div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">Breadth x depth</strong><span class="text-neutral-400"> — scan shallowly or pursue deeply; always mark visited nodes.</span></div></div> <div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">Short ≠ cheap</strong><span class="text-neutral-400"> — the weight you choose defines what “better” means.</span></div></div> <div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">Topological order</strong><span class="text-neutral-400"> — the execution queue; if it fails, you’ve found a cycle.</span></div></div> <div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">Level breadth = real parallelism</strong><span class="text-neutral-400"> — and the bottleneck is a width-1 level.</span></div></div> <div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">Every cycle needs an exit</strong><span class="text-neutral-400"> — a limit, progress criterion, and human oversight, in layers.</span></div></div> <div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">JSON is enough</strong><span class="text-neutral-400"> — node with agent config + edge with condition = agentic graph.</span></div></div> </div> <div class="bg-dark-800/50 rounded-lg p-4 mb-8"> <h3 class="font-semibold text-emerald-400 mb-2">Next track:</h3> <p class="text-neutral-300">Track 2 — Loop Engineering: the anatomy of the cycle, why the verifier is the bottleneck, and the four structural ways a loop can betray you.</p> </div> <div class="flex flex-col sm:flex-row gap-4"> <a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="modulo-1-2.html">← Previous Module</a> <a class="flex-1 text-center px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-500 transition-colors" href="../trilha2/index.html">Track 2: Loop Engineering →</a> </div> </div> </section> </main> </div> </div> <footer class="border-t border-dark-600 py-8 mt-16"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"> <p>Graph Engineering — From Loops to Graphs · ARCKHÉ 2026</p> <p class="mt-2"> <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">Arckhé</a> <span class="text-neutral-600 mx-1">-</span>  </p> </div> </footer> <script> function toggleTopic(button) {
     const topicItem = button.closest('.topic-item');
     const explanation = topicItem.querySelector('.topic-explanation');
     const moduleCard = button.closest('.bg-dark-800') || document;
@@ -645,11 +164,7 @@ console.log("ordem final:", ordenar(dep).join(" → "));</pre>
     const dark = htmlEl.classList.contains('dark');
     localStorage.setItem('theme', dark ? 'dark' : 'light');
     try { const p = JSON.parse(localStorage.getItem('ARCKHÉ.prefs') || '{}'); p.theme = dark ? 'ARCKHÉ-dark' : 'claro'; localStorage.setItem('ARCKHÉ.prefs', JSON.stringify(p)); } catch (e) {}
-  });
-</script>
-<script src="../../../assets/learn.js"></script>
-<script>
-  if (window.ARCKHÉ && typeof window.ARCKHÉ.init === 'function') { window.ARCKHÉ.init(); }
+  }); </script> <script src="../../../assets/learn.js"></script> <script> if (window.ARCKHÉ && typeof window.ARCKHÉ.init === 'function') { window.ARCKHÉ.init(); }
   window.addEventListener('DOMContentLoaded', function () {
     if (window.ARCKHÉ && ARCKHÉ.registerCheck) {
       ARCKHÉ.registerCheck('modulo-1-3#q1', {
@@ -661,7 +176,4 @@ console.log("ordem final:", ordenar(dep).join(" → "));</pre>
         }
       });
     }
-  });
-</script>
-</body>
-</html>
+  }); </script> </body> </html> 

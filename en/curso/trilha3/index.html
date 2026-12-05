@@ -1,14 +1,35 @@
-<!DOCTYPE html>
-
-<html class="dark" lang="en">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="loopgraph" name="ARCKHÉ-course"/>
-<title>Track 3 — Agentic × Loop × Graph | Graph Engineering</title>
-<script>
-  (function () {
+<!DOCTYPE html> <html class="dark" lang="en"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta content="width=device-width,initial-scale=1" name="viewport"> <meta content="loopgraph" name="ARCKHÉ-course"> <title>Track 3 — Agentic × Loop × Graph | Graph Engineering</title> <script> (function () {
     try {
       var html = document.documentElement;
       var DEF = { theme: 'ARCKHÉ-dark', font: 'inter', fontScale: 100, lineWidth: 68, leading: 1.7, accent: 'emerald' };
@@ -35,10 +56,7 @@
       s.setProperty('--accent-h', a[0]+''); s.setProperty('--accent-s', a[1]+'%'); s.setProperty('--accent-l', a[2]+'%');
       s.setProperty('--accent', 'hsl(' + a[0] + ' ' + a[1] + '% ' + a[2] + '%)');
     } catch (err) { try { document.documentElement.classList.add('dark'); document.documentElement.style.colorScheme = 'dark'; } catch (e) {} }
-  })();
-  </script>
-<script data-ARCKHÉ-manifest="" type="application/json">
-  {
+  })(); </script> <script data-arckhé-manifest="" type="application/json"> {
     "course": "loopgraph",
     "tracks": [
       { "n": "1", "title": "Fundamentos: o grafo", "modules": [
@@ -67,473 +85,7 @@
         { "id": "5-3", "title": "Biblioteca de prompts", "topics": 6, "href": "curso/trilha5/modulo-5-3.html" }
       ]}
     ]
-  }
-  </script>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#6C67BD', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } } }</script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<link href="../../../assets/learn.css" rel="stylesheet"/>
-<link href="../../../assets/curso.css" rel="stylesheet"/>
-<link href="https://linnoff88-dev.github.io/arckhe-loopgraph/arckhe-/curso/trilha3/" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-loopgraph/arckhe-/en/curso/trilha3/" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-loopgraph/arckhe-/es/curso/trilha3/" hreflang="es" rel="alternate"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
-<style>
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-</style>
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha3/" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">PT</a><a href="./" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">EN</a><a href="../../../es/curso/trilha3/" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">ES</a></div>
-<a class="sr-only focus:not-sr-only focus:absolute focus:z-[60] focus:m-2 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-dark-700" href="#conteudo">Skip to content</a>
-<nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="flex justify-between items-center h-14 gap-2">
-<div class="flex items-center space-x-3 flex-shrink-0">
-<a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html">
-<span class="text-2xl">🕸️</span><span class="font-bold text-lg hidden lg:inline">Graph Engineering</span>
-</a>
-<span class="text-neutral-600 hidden sm:inline">|</span>
-<a class="text-sky-400 hover:text-sky-300 text-sm font-medium hidden sm:inline" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">ARCKHÉ AI</a>
-<span class="text-neutral-600 hidden sm:inline">-</span>
-<a class="text-amber-700 hover:text-amber-600 dark:text-slate-300 dark:hover:text-slate-200 text-sm font-medium hidden sm:inline" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">PRO</a>
-</div>
-<div class="flex items-center space-x-1">
-<a class="px-2 sm:px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="../trilha1/index.html"><span class="lg:hidden">T1</span><span class="hidden lg:inline">Fundamentals</span></a>
-<a class="px-2 sm:px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2/index.html"><span class="lg:hidden">T2</span><span class="hidden lg:inline">Loops</span></a>
-<a class="px-2 sm:px-3 py-1.5 rounded-lg text-sm font-semibold text-purple-400 bg-purple-500/10" href="index.html"><span class="lg:hidden">T3</span><span class="hidden lg:inline">Comparison</span></a>
-<a class="px-2 sm:px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors" href="../trilha4/index.html"><span class="lg:hidden">T4</span><span class="hidden lg:inline">Practice</span></a>
-<a class="px-2 sm:px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors" href="../trilha5/index.html"><span class="lg:hidden">T5</span><span class="hidden lg:inline">Hands-on</span></a>
-<button class="hidden sm:inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-sm text-neutral-400 hover:text-neutral-100 transition-colors" data-ARCKHÉ-journey-open="" title="My journey" type="button">
-<span aria-hidden="true">◷</span><span class="hidden xl:inline">Journey</span><span aria-hidden="true" class="ARCKHÉ-journey-badge hidden"></span>
-</button>
-<button aria-label="Toggle light/dark theme" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-1" id="theme-toggle">
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg>
-</button>
-</div>
-</div>
-</div>
-</nav>
-<main id="conteudo">
-<header class="bg-gradient-to-br from-purple-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600" data-ARCKHÉ-track="3">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<span class="inline-block px-3 py-1 bg-purple-500/20 text-purple-400 text-xs font-semibold rounded-full mb-4">TRACK 3</span>
-<h1 class="text-3xl sm:text-4xl font-bold mb-4">⚖️ Agentic × Loop × Graph</h1>
-<p class="text-lg text-neutral-400 max-w-3xl">
-      The three architectures side by side, without taking sides: what each one is, when each one is useful, what the graph genuinely adds, and what’s just a new name for something that already existed. It ends with a myth × fact table so you don’t repeat a marketing number without a source.
-    </p>
-<div class="rounded-2xl border border-purple-500/30 bg-dark-900/40 p-3 sm:p-4 mt-8 mb-6 overflow-hidden">
-<svg aria-label="Track hero: a five-step staircase rising diagonally from bottom to top: prompt, context, harness, loop, and graph. Each step has a short sublabel explaining what that layer addresses. A dashed line follows the ascent. Only the final step, graph, is highlighted with a glow." class="w-full h-auto" role="img" viewbox="0 0 1000 320">
-<defs>
-<lineargradient id="t3-grad" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#c084fc"></stop><stop offset="1" stop-color="#a855f7"></stop></lineargradient>
-<filter height="180%" id="t3-glow" width="180%" x="-40%" y="-40%"><fegaussianblur result="b" stddeviation="1.8"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter>
-<pattern height="32" id="t3-grid" patternunits="userSpaceOnUse" width="32"><circle cx="1.3" cy="1.3" fill="#a855f7" opacity="0.12" r="1.3"></circle></pattern>
-</defs>
-<rect fill="url(#t3-grid)" height="320" width="1000" x="0" y="0"></rect>
-<path d="M110,270 L280,222 L450,174 L620,126 L790,78" fill="none" opacity="0.6" stroke="#697B93" stroke-dasharray="9 9" stroke-width="1.8"></path>
-<g font-family="Inter,sans-serif" font-weight="600">
-<rect fill="#1a1230" height="44" rx="10" stroke="#c084fc" stroke-width="2" width="140" x="60" y="248"></rect>
-<text fill="#e9d5ff" font-size="13" text-anchor="middle" x="130" y="275">prompt</text>
-<text fill="#9ca3af" font-size="10.5" font-weight="400" text-anchor="middle" x="130" y="308">what you ask for</text>
-<rect fill="#1a1230" height="44" rx="10" stroke="#c084fc" stroke-width="2" width="140" x="230" y="200"></rect>
-<text fill="#e9d5ff" font-size="13" text-anchor="middle" x="300" y="227">context</text>
-<text fill="#9ca3af" font-size="10.5" font-weight="400" text-anchor="middle" x="300" y="260">what it knows</text>
-<rect fill="#1a1230" height="44" rx="10" stroke="#c084fc" stroke-width="2" width="140" x="400" y="152"></rect>
-<text fill="#e9d5ff" font-size="13" text-anchor="middle" x="470" y="179">harness</text>
-<text fill="#9ca3af" font-size="10.5" font-weight="400" text-anchor="middle" x="470" y="212">what it can do</text>
-<rect fill="#1a1230" height="44" rx="10" stroke="#c084fc" stroke-width="2" width="140" x="570" y="104"></rect>
-<text fill="#e9d5ff" font-size="13" text-anchor="middle" x="640" y="131">loop</text>
-<text fill="#9ca3af" font-size="10.5" font-weight="400" text-anchor="middle" x="640" y="164">how many times to retry</text>
-<g filter="url(#t3-glow)"><rect fill="#1a1230" height="44" rx="10" stroke="url(#t3-grad)" stroke-width="2.4" width="140" x="740" y="56"></rect></g>
-<text fill="#c084fc" font-size="13" text-anchor="middle" x="810" y="83">graph</text>
-<text fill="#9ca3af" font-size="10.5" font-weight="400" text-anchor="middle" x="810" y="116">how many, and how they connect</text>
-</g>
-</svg>
-</div>
-<p class="text-sm text-neutral-400 max-w-3xl mb-8">
-<strong class="text-neutral-300">What to look at:</strong> each layer WRAPS the one below it — you don’t replace loops
-      with a graph; you wrap loops in a graph. And most systems stop at layer 4, which is perfectly fine.
-    </p>
-<div class="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-2xl">
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">3</div><div class="text-xs text-neutral-400">Modules</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">18</div><div class="text-xs text-neutral-400">Topics</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">~2h</div><div class="text-xs text-neutral-400">Duration</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">Medium</div><div class="text-xs text-neutral-400">Level</div></div>
-</div>
-<div class="mt-6 max-w-2xl bg-dark-800 rounded-xl border border-dark-600 p-4">
-<div class="flex items-center justify-between">
-<span class="text-sm text-neutral-300 font-semibold">Learning path progress</span>
-<div aria-label="Learning path 3 progress" aria-valuemax="100" aria-valuemin="0" class="ARCKHÉ-meter text-sm" data-ARCKHÉ-meter="trilha:3" role="progressbar">
-<span class="ARCKHÉ-meter-pct text-purple-400 font-bold">0%</span><span class="ARCKHÉ-meter-count text-neutral-400 ml-2">0 of 18</span>
-</div>
-</div>
-</div>
-</div>
-</header>
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-<section class="mb-12">
-<h2 class="text-2xl font-bold mb-6">Learning path map</h2>
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-<a class="group bg-dark-800 rounded-xl border border-dark-600 hover:border-purple-500/30 p-5 transition-all" href="#modulo-3-1">
-<div class="flex items-center justify-between mb-2"><span class="text-purple-400 font-bold text-sm">3.1</span><span class="text-xs text-neutral-500">~40 min</span></div>
-<h3 class="font-semibold mb-1 group-hover:text-purple-400 transition-colors">🪜 The five layers</h3>
-<p class="text-xs text-neutral-400">Each one wraps the layer below</p>
-</a>
-<a class="group bg-dark-800 rounded-xl border border-dark-600 hover:border-purple-500/30 p-5 transition-all" href="#modulo-3-2">
-<div class="flex items-center justify-between mb-2"><span class="text-purple-400 font-bold text-sm">3.2</span><span class="text-xs text-neutral-500">~40 min</span></div>
-<h3 class="font-semibold mb-1 group-hover:text-purple-400 transition-colors">⚖️ The Real Comparison</h3>
-<p class="text-xs text-neutral-400">The same case, three times</p>
-</a>
-<a class="group bg-dark-800 rounded-xl border border-dark-600 hover:border-purple-500/30 p-5 transition-all" href="#modulo-3-3">
-<div class="flex items-center justify-between mb-2"><span class="text-purple-400 font-bold text-sm">3.3</span><span class="text-xs text-neutral-500">~40 min</span></div>
-<h3 class="font-semibold mb-1 group-hover:text-purple-400 transition-colors">🔍 Myth × fact</h3>
-<p class="text-xs text-neutral-400">The antidote to the next tweet</p>
-</a>
-</div>
-</section>
-<h2 class="text-2xl font-bold mb-6">Detailed content</h2>
-<!-- MODULO 3.1 -->
-<div class="bg-dark-800 rounded-xl border border-dark-600 mb-6" data-ARCKHÉ-module="3-1" data-ARCKHÉ-track="3" id="modulo-3-1">
-<div class="p-6 border-b border-dark-600">
-<div class="flex items-center justify-between mb-2"><span class="text-purple-400 font-bold">3.1</span><span class="text-xs text-neutral-500">~40 min</span></div>
-<h3 class="text-2xl font-bold mb-2">🪜 The five layers</h3>
-<p class="text-neutral-400 text-sm">Prompt, context, harness, loop, graph — what each layer solves, and why moving up a layer without mastering the previous one only multiplies the problem.</p>
-</div>
-<div class="divide-y divide-dark-600">
-<div class="topic-item">
-<button aria-controls="p-3-1-1" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span>
-<span class="text-lg">✍️</span><div><span class="font-medium">Prompt</span><span class="text-neutral-500 text-sm ml-2">- what you ask for</span></div>
-</button>
-<div class="topic-explanation px-6 pb-4" id="p-3-1-1">
-<div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-purple-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">The layer everyone knows: the instruction you write for the model. It’s where most people start—and where most people get stuck.</p></div>
-<div><span class="text-purple-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">Because almost every problem of “the AI didn’t do what I wanted” is addressed by trying to improve the prompt, even when the flaw is in a higher layer.</p></div>
-<div><span class="text-purple-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">Prompt is the cheapest layer to change and the most limited. On its own, it never solves what requires memory, tools, or repetition.</p></div>
-</div>
-</div>
-</div>
-<div class="topic-item">
-<button aria-controls="p-3-1-2" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span>
-<span class="text-lg">🗂️</span><div><span class="font-medium">Context</span><span class="text-neutral-500 text-sm ml-2">- what it knows when it acts</span></div>
-</button>
-<div class="topic-explanation px-6 pb-4" id="p-3-1-2">
-<div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-purple-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">Files, history, documentation—everything that enters the context window before the model decides what to do next.</p></div>
-<div><span class="text-purple-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">Wrong context leads to wrong decisions, even with a perfect prompt. Too much context clogs the window and degrades the model’s attention.</p></div>
-<div><span class="text-purple-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">The context window is a finite resource. What clogs it — raw logs, old drafts, past reasoning — is this layer's silent enemy.</p></div>
-</div>
-</div>
-</div>
-<div class="topic-item">
-<button aria-controls="p-3-1-3" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 text-sm font-bold flex items-center justify-center flex-shrink-0">3</span>
-<span class="text-lg">🧰</span><div><span class="font-medium">Harness</span><span class="text-neutral-500 text-sm ml-2">- what it can do</span></div>
-</button>
-<div class="topic-explanation px-6 pb-4" id="p-3-1-3">
-<div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-purple-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">The infrastructure around the model: available tools, permissions, output capture, retries, token budget.</p></div>
-<div><span class="text-purple-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">The harness sets the agent’s capability ceiling. A brilliant model without the right tool can’t execute anything—it can only describe what it would do.</p></div>
-<div><span class="text-purple-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">The harness is the boundary between “the model thought” and “the model acted.” It’s where permissions, security, and cost come into play.</p></div>
-</div>
-</div>
-</div>
-<div class="topic-item">
-<button aria-controls="p-3-1-4" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span>
-<span class="text-lg">🔁</span><div><span class="font-medium">Loop</span><span class="text-neutral-500 text-sm ml-2">- how many times it tries</span></div>
-</button>
-<div class="topic-explanation px-6 pb-4" id="p-3-1-4">
-<div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-purple-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">How many times the agent tries and how it knows it’s done. That’s all of Track 2, summed up in one sentence.</p></div>
-<div><span class="text-purple-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">Without a loop, each attempt is isolated—there’s no correction. With a loop, the system can make a mistake, measure, and try again.</p></div>
-<div><span class="text-purple-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">The loop needs a verifier and a stopping condition. Without both, it isn’t a loop—it’s blind repetition.</p></div>
-</div>
-</div>
-</div>
-<div class="topic-item">
-<button aria-controls="p-3-1-5" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 text-sm font-bold flex items-center justify-center flex-shrink-0">5</span>
-<span class="text-lg">🕸️</span><div><span class="font-medium">Graph</span><span class="text-neutral-500 text-sm ml-2">- how many loops, and how they connect</span></div>
-</button>
-<div class="topic-explanation px-6 pb-4" id="p-3-1-5">
-<div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-purple-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">A set of loops connected by explicit edges — the layer that only makes sense after mastering the previous four.</p></div>
-<div><span class="text-purple-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">Moving up to the graph without a solid loop underneath just multiplies the problem: now you have several bad loops talking to each other.</p></div>
-<div><span class="text-purple-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">A graph doesn’t replace the layers below it—it organizes them. Each node in the graph still needs its own prompt, context, harness, and loop.</p></div>
-</div>
-</div>
-</div>
-<div class="topic-item">
-<button aria-controls="p-3-1-6" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span>
-<span class="text-lg">⚙️</span><div><span class="font-medium">Loop harness × graph harness</span><span class="text-neutral-500 text-sm ml-2">- a script becomes a distributed runtime</span></div>
-</button>
-<div class="topic-explanation px-6 pb-4" id="p-3-1-6">
-<div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-purple-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">The loop harness fits in a script: input, context, budget, retry, output. The graph harness looks more like a distributed runtime: message routing between nodes, isolating node failures, state consistency, dynamic node creation, and observability into who ran, when, and with what latency.</p></div>
-<div><span class="text-purple-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">And that’s why frameworks gain traction when the conversation shifts from loops to graphs — the infrastructure problem changes category, not just size.</p></div>
-<div><span class="text-purple-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">It's not “more loops”; it's a distributed systems problem. Partial failure, shared state, and observability become mandatory, not optional.</p></div>
-</div>
-</div>
-</div>
-</div>
-<div class="p-4 bg-dark-700/30 flex justify-start space-x-3">
-<button class="px-4 py-2 text-sm bg-dark-600 hover:bg-dark-500 rounded-lg transition-colors" onclick="openModal('modal-3-1')">View in Modal</button>
-<a class="px-4 py-2 text-sm bg-purple-600 hover:bg-purple-500 text-white rounded-lg transition-colors" href="modulo-3-1.html">View Full</a>
-</div>
-</div>
-<!-- MODULO 3.2 -->
-<div class="bg-dark-800 rounded-xl border border-dark-600 mb-6" data-ARCKHÉ-module="3-2" data-ARCKHÉ-track="3" id="modulo-3-2">
-<div class="p-6 border-b border-dark-600">
-<div class="flex items-center justify-between mb-2"><span class="text-purple-400 font-bold">3.2</span><span class="text-xs text-neutral-500">~40 min</span></div>
-<h3 class="text-2xl font-bold mb-2">⚖️ The Real Comparison</h3>
-<p class="text-neutral-400 text-sm">The same work—a daily research summary—built as a standalone agent, as a loop, and as a graph. With the price of each.</p>
-</div>
-<div class="divide-y divide-dark-600">
-<div class="topic-item">
-<button aria-controls="p-3-2-1" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span>
-<span class="text-lg">🧑‍💻</span><div><span class="font-medium">Agentic: an agent with tools and judgment</span><span class="text-neutral-500 text-sm ml-2">- you describe the objective</span></div>
-</button>
-<div class="topic-explanation px-6 pb-4" id="p-3-2-1">
-<div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-purple-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">You describe the goal and provide tools, and the model decides what to do. No drawn-out cycle or explicit output test.</p></div>
-<div><span class="text-purple-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">And the most common starting point and the fastest to set up — and also the hardest to predict or debug when something goes wrong.</p></div>
-<div><span class="text-purple-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">The model’s judgment replaces structure you designed. It works well on short tasks; it degrades on long or repeated tasks.</p></div>
-</div>
-</div>
-</div>
-<div class="topic-item">
-<button aria-controls="p-3-2-2" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span>
-<span class="text-lg">🔁</span><div><span class="font-medium">Loop: the cycle drawn with an exit test</span><span class="text-neutral-500 text-sm ml-2">- you design the cycle</span></div>
-</button>
-<div class="topic-explanation px-6 pb-4" id="p-3-2-2">
-<div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-purple-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">You stop writing prompts and start designing the cycle and stopping condition — discover, plan, act, verify, stop.</p></div>
-<div><span class="text-purple-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">And the cheapest quality improvement there is: the same model, with a designed cycle, makes fewer mistakes and converges faster.</p></div>
-<div><span class="text-purple-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">The verifier becomes the quality ceiling — the entire topic of Track 2. Here it reappears only as a component of the comparison.</p></div>
-</div>
-</div>
-</div>
-<div class="topic-item">
-<button aria-controls="p-3-2-3" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 text-sm font-bold flex items-center justify-center flex-shrink-0">3</span>
-<span class="text-lg">🕸️</span><div><span class="font-medium">Graph: composed loops with explicit edges</span><span class="text-neutral-500 text-sm ml-2">- multiple nodes, path mapped out in advance</span></div>
-</button>
-<div class="topic-explanation px-6 pb-4" id="p-3-2-3">
-<div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-purple-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">Several nodes, each with its own loop, with the path between them written down before running—not inferred by the model in real time.</p></div>
-<div><span class="text-purple-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">And the only one of the three formats that allows true parallelism and separate contexts by role. It’s also the most expensive to maintain.</p></div>
-<div><span class="text-purple-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">Explicit edges are the key difference: control flow becomes something you can read in a diagram, not something you reconstruct from a transcript.</p></div>
-</div>
-</div>
-</div>
-<div class="topic-item">
-<button aria-controls="p-3-2-4" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span>
-<span class="text-lg">📰</span><div><span class="font-medium">The same case in three formats</span><span class="text-neutral-500 text-sm ml-2">- the daily research summary</span></div>
-</button>
-<div class="topic-explanation px-6 pb-4" id="p-3-2-4">
-<div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-purple-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">As a single loop, one agent does everything in one window, reads the sources one by one, and reviews its own text in the same context (rubber-stamps it). As a graph: researcher (opens N sources in parallel) → writer (only the notes, clean context) → reviewer (fresh context, sees only the text and criteria, and has a "rejected" edge back).</p></div>
-<div><span class="text-purple-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">Looking at the same case in all three formats is the only way to compare without rhetoric—the numbers and failures are visible side by side.</p></div>
-<div><span class="text-purple-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">Fan-out (parallel researcher) and clean context per role (the writer only sees notes; the reviewer only sees the text and criteria) are the two differences that really matter.</p></div>
-</div>
-</div>
-</div>
-<div class="topic-item">
-<button aria-controls="p-3-2-5" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 text-sm font-bold flex items-center justify-center flex-shrink-0">5</span>
-<span class="text-lg">✨</span><div><span class="font-medium">What genuinely new things the graph provides</span><span class="text-neutral-500 text-sm ml-2">- it's not just an org chart</span></div>
-</button>
-<div class="topic-explanation px-6 pb-4" id="p-3-2-5">
-<div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-purple-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">Specialized parallel nodes with clean, separate contexts; fan-out and fan-in as first-class operations; control flow that's readable as a diagram instead of reconstructed from a transcript.</p></div>
-<div><span class="text-purple-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">These are the three benefits that a loop, no matter how well written, cannot reproduce — because a loop is sequential by definition.</p></div>
-<div><span class="text-purple-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">None of these benefits are just rhetoric: each addresses a specific structural failure of the single loop seen in Track 2.</p></div>
-</div>
-</div>
-</div>
-<div class="topic-item">
-<button aria-controls="p-3-2-6" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span>
-<span class="text-lg">💸</span><div><span class="font-medium">What the graph demands</span><span class="text-neutral-500 text-sm ml-2">- the cost no one mentions in the tweet</span></div>
-</button>
-<div class="topic-explanation px-6 pb-4" id="p-3-2-6">
-<div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-purple-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">Three prompts to maintain instead of one; a state schema between nodes (what exactly does the researcher hand off to the writer?); and new failure modes—a merge that swallows a source, routing that keeps going back and forth, state that leaks from one node to another.</p></div>
-<div><span class="text-purple-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">For a task that runs every day, it’s worth it; for a task that runs once, it’s pure overhead. Knowing this helps you avoid adopting graphs just because they’re trendy.</p></div>
-<div><span class="text-purple-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">The degenerate case: a graph with ONE node and all the tools is a reinvented loop—the structure isn’t doing anything.</p></div>
-</div>
-</div>
-</div>
-</div>
-<div class="p-4 bg-dark-700/30 flex justify-start space-x-3">
-<button class="px-4 py-2 text-sm bg-dark-600 hover:bg-dark-500 rounded-lg transition-colors" onclick="openModal('modal-3-2')">View in Modal</button>
-<a class="px-4 py-2 text-sm bg-purple-600 hover:bg-purple-500 text-white rounded-lg transition-colors" href="modulo-3-2.html">View Full</a>
-</div>
-</div>
-<!-- MODULO 3.3 -->
-<div class="bg-dark-800 rounded-xl border border-dark-600 mb-6" data-ARCKHÉ-module="3-3" data-ARCKHÉ-track="3" id="modulo-3-3">
-<div class="p-6 border-b border-dark-600">
-<div class="flex items-center justify-between mb-2"><span class="text-purple-400 font-bold">3.3</span><span class="text-xs text-neutral-500">~40 min</span></div>
-<h3 class="text-2xl font-bold mb-2">🔍 Myth × fact</h3>
-<p class="text-neutral-400 text-sm">The antidote to the next tweet. What’s real, what’s a rebrand, and what’s a marketing number.</p>
-</div>
-<div class="divide-y divide-dark-600">
-<div class="topic-item">
-<button aria-controls="p-3-3-1" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span>
-<span class="text-lg">⚰️</span><div><span class="font-medium">"Loop is dead"</span><span class="text-neutral-500 text-sm ml-2">- it didn't die; it became the node</span></div>
-</button>
-<div class="topic-explanation px-6 pb-4" id="p-3-3-1">
-<div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-purple-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">Loops did not die: they became the nodes in the graph. You do not graduate from loops to graphs; you compose loops into graphs when a loop is no longer enough.</p></div>
-<div><span class="text-purple-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">This myth makes people dismiss loops before mastering them—and poorly mastered loops underneath guarantee a bad graph on top.</p></div>
-<div><span class="text-purple-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">Composition, not replacement. Every graph node, when opened, is a loop with its own verifier and stopping condition.</p></div>
-</div>
-</div>
-</div>
-<div class="topic-item">
-<button aria-controls="p-3-3-2" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span>
-<span class="text-lg">📚</span><div><span class="font-medium">GraphRAG and knowledge graphs aren’t graph engineering</span><span class="text-neutral-500 text-sm ml-2">- information ≠ execution</span></div>
-</button>
-<div class="topic-explanation px-6 pb-4" id="p-3-3-2">
-<div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-purple-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">One is an INFORMATION graph that the agent consults; the other is an EXECUTION graph, showing what runs and in what order. The industry mixes them up all the time.</p></div>
-<div><span class="text-purple-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">Confusing the two makes you buy the wrong tool for the problem you have — GraphRAG doesn't orchestrate agents, and vice versa.</p></div>
-<div><span class="text-purple-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">A knowledge graph answers “what do I know?” An execution graph answers “who does what, in what order?” They’re two different graphs with the same marketing name.</p></div>
-</div>
-</div>
-</div>
-<div class="topic-item">
-<button aria-controls="p-3-3-3" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 text-sm font-bold flex items-center justify-center flex-shrink-0">3</span>
-<span class="text-lg">🎯</span><div><span class="font-medium">DSPy doesn’t optimize knowledge graphs</span><span class="text-neutral-500 text-sm ml-2">- common misattribution</span></div>
-</button>
-<div class="topic-explanation px-6 pb-4" id="p-3-3-3">
-<div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-purple-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">DSPy optimizes language model programs — prompts and parameters — not knowledge graphs. This is a common misattribution in discussions about graph engineering.</p></div>
-<div><span class="text-purple-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">Repeating the wrong attribution makes you reach for DSPy to solve a problem it can't solve, and ignore the tools that would.</p></div>
-<div><span class="text-purple-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">DSPy = program optimization. Don’t confuse it with graph storage or querying — they’re different tool categories.</p></div>
-</div>
-</div>
-</div>
-<div class="topic-item">
-<button aria-controls="p-3-3-4" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span>
-<span class="text-lg">🏢</span><div><span class="font-medium">Anthropic didn’t announce "graph engineering"</span><span class="text-neutral-500 text-sm ml-2">- orchestration in code ≠ a new methodology</span></div>
-</button>
-<div class="topic-explanation px-6 pb-4" id="p-3-3-4">
-<div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-purple-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">Anthropic didn’t announce any discipline called graph engineering — it uses orchestration written in code, which is different from launching a methodology by that name.</p></div>
-<div><span class="text-purple-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">Citing "Anthropic launched graph engineering" as an authoritative source is a specific factual error that circulates a lot — it's good to know how to point it out.</p></div>
-<div><span class="text-purple-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">Orchestrating agents with code (graphs, queues, routing) is a long-standing engineering practice. The label "graph engineering" is recent; the practice is not.</p></div>
-</div>
-</div>
-</div>
-<div class="topic-item">
-<button aria-controls="p-3-3-5" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 text-sm font-bold flex items-center justify-center flex-shrink-0">5</span>
-<span class="text-lg">📊</span><div><span class="font-medium">The numbers "18% more accuracy / 85% lower cost"</span><span class="text-neutral-500 text-sm ml-2">- where they come from, and where they don’t apply</span></div>
-</button>
-<div class="topic-explanation px-6 pb-4" id="p-3-3-5">
-<div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-purple-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">They came from a specific study on industrial diagrams, not a general agent benchmark. Repeating this as if it applied to any system is dishonest.</p></div>
-<div><span class="text-purple-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">It’s the clearest example of a marketing number floating around without context — useful for recognizing the pattern in any other stray number that comes up.</p></div>
-<div><span class="text-purple-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">Always ask: benchmark for what task, compared against what baseline, measured by whom. Without that, the number is just noise that looks like data.</p></div>
-</div>
-</div>
-</div>
-<div class="topic-item">
-<button aria-controls="p-3-3-6" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span>
-<span class="text-lg">🕰️</span><div><span class="font-medium">Prior art: none of this is new</span><span class="text-neutral-500 text-sm ml-2">- the vocabulary is new; the pattern isn't</span></div>
-</button>
-<div class="topic-explanation px-6 pb-4" id="p-3-3-6">
-<div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-purple-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">State machines, XState, graph orchestration in LangGraph, AutoGen, and Google ADK predate the term. What is new in 2026 is the VOCABULARY.</p></div>
-<div><span class="text-purple-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">Judge the pattern, not the label. That’s the practical takeaway: most agents still don’t need a graph — many tasks are still just one model, a tool cycle, and a good stopping condition.</p></div>
-<div><span class="text-purple-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">A finite-state machine is the direct ancestor. Renaming it does not make the idea new — but it does not make the idea useless either.</p></div>
-</div>
-</div>
-</div>
-</div>
-<div class="p-4 bg-dark-700/30 flex justify-start space-x-3">
-<button class="px-4 py-2 text-sm bg-dark-600 hover:bg-dark-500 rounded-lg transition-colors" onclick="openModal('modal-3-3')">View in Modal</button>
-<a class="px-4 py-2 text-sm bg-purple-600 hover:bg-purple-500 text-white rounded-lg transition-colors" href="modulo-3-3.html">View Full</a>
-</div>
-</div>
-<div class="flex flex-col sm:flex-row gap-4 mt-12">
-<a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="../trilha2/index.html">← Track 2: Loop Engineering</a>
-<a class="flex-1 text-center px-6 py-3 bg-amber-600 text-white rounded-lg font-semibold hover:bg-amber-500 transition-colors" href="../trilha4/index.html">Track 4: Graph Engineering in practice →</a>
-</div>
-</div>
-</main>
-<div class="modal hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80" id="modal-3-1" onclick="if(event.target === this) closeModal()">
-<div class="bg-dark-800 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-dark-600">
-<div class="p-4 border-b border-dark-600 flex justify-between items-center flex-shrink-0">
-<div class="flex items-center space-x-3"><span class="text-purple-400 font-bold">3.1</span><span class="font-semibold">The five layers</span></div>
-<button aria-label="Close" class="text-neutral-400 hover:text-white text-2xl leading-none" onclick="closeModal()">×</button>
-</div>
-<iframe class="flex-1 w-full rounded-b-xl" src="modulo-3-1.html" title="Module 3.1"></iframe>
-</div>
-</div>
-<div class="modal hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80" id="modal-3-2" onclick="if(event.target === this) closeModal()">
-<div class="bg-dark-800 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-dark-600">
-<div class="p-4 border-b border-dark-600 flex justify-between items-center flex-shrink-0">
-<div class="flex items-center space-x-3"><span class="text-purple-400 font-bold">3.2</span><span class="font-semibold">The real comparison</span></div>
-<button aria-label="Close" class="text-neutral-400 hover:text-white text-2xl leading-none" onclick="closeModal()">×</button>
-</div>
-<iframe class="flex-1 w-full rounded-b-xl" src="modulo-3-2.html" title="Module 3.2"></iframe>
-</div>
-</div>
-<div class="modal hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80" id="modal-3-3" onclick="if(event.target === this) closeModal()">
-<div class="bg-dark-800 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-dark-600">
-<div class="p-4 border-b border-dark-600 flex justify-between items-center flex-shrink-0">
-<div class="flex items-center space-x-3"><span class="text-purple-400 font-bold">3.3</span><span class="font-semibold">Myth × fact</span></div>
-<button aria-label="Close" class="text-neutral-400 hover:text-white text-2xl leading-none" onclick="closeModal()">×</button>
-</div>
-<iframe class="flex-1 w-full rounded-b-xl" src="modulo-3-3.html" title="Module 3.3"></iframe>
-</div>
-</div>
-<footer class="border-t border-dark-600 py-8 mt-16">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-<p>Graph Engineering — From Loops to Graphs · ARCKHÉ 2026</p>
-<p class="mt-2">
-<a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">ARCKHÉ AI</a>
-<span class="text-neutral-600 mx-1">-</span>
-<a class="text-amber-700 hover:text-amber-600 dark:text-slate-300 dark:hover:text-slate-200" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">PRO</a>
-</p>
-</div>
-</footer>
-<script>
-  function toggleTopic(button) {
+  } </script> <script src="https://cdn.tailwindcss.com"></script> <script>tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#6C67BD', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } } }</script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Atkinson+Hyperlegible&amp;display=swap" rel="stylesheet"> <link href="../../../assets/learn.css" rel="stylesheet"> <link href="../../../assets/curso.css" rel="stylesheet"> <link href="https://linnoff88-dev.github.io/arckhe-loopgraph/curso/trilha3/" hreflang="pt-BR" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-loopgraph/en/curso/trilha3/" hreflang="en" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-loopgraph/es/curso/trilha3/" hreflang="es" rel="alternate"> <meta name="viewport" content="width=device-width,initial-scale=1"> <style>@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(108,103,189,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha3/" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">PT</a><a href="./" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6c67bd">EN</a><a href="../../../es/curso/trilha3/" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">ES</a></div> <a class="sr-only focus:not-sr-only focus:absolute focus:z-[60] focus:m-2 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-dark-700" href="#conteudo">Skip to content</a> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-14 gap-2"> <div class="flex items-center space-x-3 flex-shrink-0"> <a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html"> <span class="text-2xl">🕸️</span><span class="font-bold text-lg hidden lg:inline">Graph Engineering</span> </a> <span class="text-neutral-600 hidden sm:inline">|</span> <a class="text-sky-400 hover:text-sky-300 text-sm font-medium hidden sm:inline" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">Arckhé</a> <span class="text-neutral-600 hidden sm:inline">-</span>  </div> <div class="flex items-center space-x-1"> <a class="px-2 sm:px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="../trilha1/index.html"><span class="lg:hidden">T1</span><span class="hidden lg:inline">Fundamentals</span></a> <a class="px-2 sm:px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2/index.html"><span class="lg:hidden">T2</span><span class="hidden lg:inline">Loops</span></a> <a class="px-2 sm:px-3 py-1.5 rounded-lg text-sm font-semibold text-purple-400 bg-purple-500/10" href="index.html"><span class="lg:hidden">T3</span><span class="hidden lg:inline">Comparison</span></a> <a class="px-2 sm:px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors" href="../trilha4/index.html"><span class="lg:hidden">T4</span><span class="hidden lg:inline">Practice</span></a> <a class="px-2 sm:px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors" href="../trilha5/index.html"><span class="lg:hidden">T5</span><span class="hidden lg:inline">Hands-on</span></a> <button class="hidden sm:inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-sm text-neutral-400 hover:text-neutral-100 transition-colors" data-arckhé-journey-open="" title="My journey" type="button"> <span aria-hidden="true">◷</span><span class="hidden xl:inline">Journey</span><span aria-hidden="true" class="ARCKHÉ-journey-badge hidden"></span> </button> <button aria-label="Toggle light/dark theme" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-1" id="theme-toggle"> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg> </button> </div> </div> </div> </nav> <main id="conteudo"> <header class="bg-gradient-to-br from-purple-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600" data-arckhé-track="3"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <span class="inline-block px-3 py-1 bg-purple-500/20 text-purple-400 text-xs font-semibold rounded-full mb-4">TRACK 3</span> <h1 class="text-3xl sm:text-4xl font-bold mb-4">⚖️ Agentic × Loop × Graph</h1> <p class="text-lg text-neutral-400 max-w-3xl"> The three architectures side by side, without taking sides: what each one is, when each one is useful, what the graph genuinely adds, and what’s just a new name for something that already existed. It ends with a myth × fact table so you don’t repeat a marketing number without a source. </p> <div class="rounded-2xl border border-purple-500/30 bg-dark-900/40 p-3 sm:p-4 mt-8 mb-6 overflow-hidden"> <svg aria-label="Track hero: a five-step staircase rising diagonally from bottom to top: prompt, context, harness, loop, and graph. Each step has a short sublabel explaining what that layer addresses. A dashed line follows the ascent. Only the final step, graph, is highlighted with a glow." class="w-full h-auto" role="img" viewbox="0 0 1000 320"> <defs> <lineargradient id="t3-grad" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#c084fc"></stop><stop offset="1" stop-color="#a855f7"></stop></lineargradient> <filter height="180%" id="t3-glow" width="180%" x="-40%" y="-40%"><fegaussianblur result="b" stddeviation="1.8"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter> <pattern height="32" id="t3-grid" patternunits="userSpaceOnUse" width="32"><circle cx="1.3" cy="1.3" fill="#a855f7" opacity="0.12" r="1.3"></circle></pattern> </defs> <rect fill="url(#t3-grid)" height="320" width="1000" x="0" y="0"></rect> <path d="M110,270 L280,222 L450,174 L620,126 L790,78" fill="none" opacity="0.6" stroke="#697B93" stroke-dasharray="9 9" stroke-width="1.8"></path> <g font-family="Inter,sans-serif" font-weight="600"> <rect fill="#1a1230" height="44" rx="10" stroke="#c084fc" stroke-width="2" width="140" x="60" y="248"></rect> <text fill="#e9d5ff" font-size="13" text-anchor="middle" x="130" y="275">prompt</text> <text fill="#9ca3af" font-size="10.5" font-weight="400" text-anchor="middle" x="130" y="308">what you ask for</text> <rect fill="#1a1230" height="44" rx="10" stroke="#c084fc" stroke-width="2" width="140" x="230" y="200"></rect> <text fill="#e9d5ff" font-size="13" text-anchor="middle" x="300" y="227">context</text> <text fill="#9ca3af" font-size="10.5" font-weight="400" text-anchor="middle" x="300" y="260">what it knows</text> <rect fill="#1a1230" height="44" rx="10" stroke="#c084fc" stroke-width="2" width="140" x="400" y="152"></rect> <text fill="#e9d5ff" font-size="13" text-anchor="middle" x="470" y="179">harness</text> <text fill="#9ca3af" font-size="10.5" font-weight="400" text-anchor="middle" x="470" y="212">what it can do</text> <rect fill="#1a1230" height="44" rx="10" stroke="#c084fc" stroke-width="2" width="140" x="570" y="104"></rect> <text fill="#e9d5ff" font-size="13" text-anchor="middle" x="640" y="131">loop</text> <text fill="#9ca3af" font-size="10.5" font-weight="400" text-anchor="middle" x="640" y="164">how many times to retry</text> <g filter="url(#t3-glow)"><rect fill="#1a1230" height="44" rx="10" stroke="url(#t3-grad)" stroke-width="2.4" width="140" x="740" y="56"></rect></g> <text fill="#c084fc" font-size="13" text-anchor="middle" x="810" y="83">graph</text> <text fill="#9ca3af" font-size="10.5" font-weight="400" text-anchor="middle" x="810" y="116">how many, and how they connect</text> </g> </svg> </div> <p class="text-sm text-neutral-400 max-w-3xl mb-8"> <strong class="text-neutral-300">What to look at:</strong> each layer WRAPS the one below it — you don’t replace loops with a graph; you wrap loops in a graph. And most systems stop at layer 4, which is perfectly fine. </p> <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-2xl"> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">3</div><div class="text-xs text-neutral-400">Modules</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">18</div><div class="text-xs text-neutral-400">Topics</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">~2h</div><div class="text-xs text-neutral-400">Duration</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">Medium</div><div class="text-xs text-neutral-400">Level</div></div> </div> <div class="mt-6 max-w-2xl bg-dark-800 rounded-xl border border-dark-600 p-4"> <div class="flex items-center justify-between"> <span class="text-sm text-neutral-300 font-semibold">Learning path progress</span> <div aria-label="Learning path 3 progress" aria-valuemax="100" aria-valuemin="0" class="ARCKHÉ-meter text-sm" data-arckhé-meter="trilha:3" role="progressbar"> <span class="ARCKHÉ-meter-pct text-purple-400 font-bold">0%</span><span class="ARCKHÉ-meter-count text-neutral-400 ml-2">0 of 18</span> </div> </div> </div> </div> </header> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12"> <section class="mb-12"> <h2 class="text-2xl font-bold mb-6">Learning path map</h2> <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"> <a class="group bg-dark-800 rounded-xl border border-dark-600 hover:border-purple-500/30 p-5 transition-all" href="#modulo-3-1"> <div class="flex items-center justify-between mb-2"><span class="text-purple-400 font-bold text-sm">3.1</span><span class="text-xs text-neutral-500">~40 min</span></div> <h3 class="font-semibold mb-1 group-hover:text-purple-400 transition-colors">🪜 The five layers</h3> <p class="text-xs text-neutral-400">Each one wraps the layer below</p> </a> <a class="group bg-dark-800 rounded-xl border border-dark-600 hover:border-purple-500/30 p-5 transition-all" href="#modulo-3-2"> <div class="flex items-center justify-between mb-2"><span class="text-purple-400 font-bold text-sm">3.2</span><span class="text-xs text-neutral-500">~40 min</span></div> <h3 class="font-semibold mb-1 group-hover:text-purple-400 transition-colors">⚖️ The Real Comparison</h3> <p class="text-xs text-neutral-400">The same case, three times</p> </a> <a class="group bg-dark-800 rounded-xl border border-dark-600 hover:border-purple-500/30 p-5 transition-all" href="#modulo-3-3"> <div class="flex items-center justify-between mb-2"><span class="text-purple-400 font-bold text-sm">3.3</span><span class="text-xs text-neutral-500">~40 min</span></div> <h3 class="font-semibold mb-1 group-hover:text-purple-400 transition-colors">🔍 Myth × fact</h3> <p class="text-xs text-neutral-400">The antidote to the next tweet</p> </a> </div> </section> <h2 class="text-2xl font-bold mb-6">Detailed content</h2> <div class="bg-dark-800 rounded-xl border border-dark-600 mb-6" data-arckhé-module="3-1" data-arckhé-track="3" id="modulo-3-1"> <div class="p-6 border-b border-dark-600"> <div class="flex items-center justify-between mb-2"><span class="text-purple-400 font-bold">3.1</span><span class="text-xs text-neutral-500">~40 min</span></div> <h3 class="text-2xl font-bold mb-2">🪜 The five layers</h3> <p class="text-neutral-400 text-sm">Prompt, context, harness, loop, graph — what each layer solves, and why moving up a layer without mastering the previous one only multiplies the problem.</p> </div> <div class="divide-y divide-dark-600"> <div class="topic-item"> <button aria-controls="p-3-1-1" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span> <span class="text-lg">✍️</span><div><span class="font-medium">Prompt</span><span class="text-neutral-500 text-sm ml-2">- what you ask for</span></div> </button> <div class="topic-explanation px-6 pb-4" id="p-3-1-1"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-purple-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">The layer everyone knows: the instruction you write for the model. It’s where most people start—and where most people get stuck.</p></div> <div><span class="text-purple-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">Because almost every problem of “the AI didn’t do what I wanted” is addressed by trying to improve the prompt, even when the flaw is in a higher layer.</p></div> <div><span class="text-purple-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">Prompt is the cheapest layer to change and the most limited. On its own, it never solves what requires memory, tools, or repetition.</p></div> </div> </div> </div> <div class="topic-item"> <button aria-controls="p-3-1-2" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span> <span class="text-lg">🗂️</span><div><span class="font-medium">Context</span><span class="text-neutral-500 text-sm ml-2">- what it knows when it acts</span></div> </button> <div class="topic-explanation px-6 pb-4" id="p-3-1-2"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-purple-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">Files, history, documentation—everything that enters the context window before the model decides what to do next.</p></div> <div><span class="text-purple-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">Wrong context leads to wrong decisions, even with a perfect prompt. Too much context clogs the window and degrades the model’s attention.</p></div> <div><span class="text-purple-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">The context window is a finite resource. What clogs it — raw logs, old drafts, past reasoning — is this layer's silent enemy.</p></div> </div> </div> </div> <div class="topic-item"> <button aria-controls="p-3-1-3" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 text-sm font-bold flex items-center justify-center flex-shrink-0">3</span> <span class="text-lg">🧰</span><div><span class="font-medium">Harness</span><span class="text-neutral-500 text-sm ml-2">- what it can do</span></div> </button> <div class="topic-explanation px-6 pb-4" id="p-3-1-3"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-purple-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">The infrastructure around the model: available tools, permissions, output capture, retries, token budget.</p></div> <div><span class="text-purple-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">The harness sets the agent’s capability ceiling. A brilliant model without the right tool can’t execute anything—it can only describe what it would do.</p></div> <div><span class="text-purple-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">The harness is the boundary between “the model thought” and “the model acted.” It’s where permissions, security, and cost come into play.</p></div> </div> </div> </div> <div class="topic-item"> <button aria-controls="p-3-1-4" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span> <span class="text-lg">🔁</span><div><span class="font-medium">Loop</span><span class="text-neutral-500 text-sm ml-2">- how many times it tries</span></div> </button> <div class="topic-explanation px-6 pb-4" id="p-3-1-4"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-purple-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">How many times the agent tries and how it knows it’s done. That’s all of Track 2, summed up in one sentence.</p></div> <div><span class="text-purple-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">Without a loop, each attempt is isolated—there’s no correction. With a loop, the system can make a mistake, measure, and try again.</p></div> <div><span class="text-purple-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">The loop needs a verifier and a stopping condition. Without both, it isn’t a loop—it’s blind repetition.</p></div> </div> </div> </div> <div class="topic-item"> <button aria-controls="p-3-1-5" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 text-sm font-bold flex items-center justify-center flex-shrink-0">5</span> <span class="text-lg">🕸️</span><div><span class="font-medium">Graph</span><span class="text-neutral-500 text-sm ml-2">- how many loops, and how they connect</span></div> </button> <div class="topic-explanation px-6 pb-4" id="p-3-1-5"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-purple-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">A set of loops connected by explicit edges — the layer that only makes sense after mastering the previous four.</p></div> <div><span class="text-purple-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">Moving up to the graph without a solid loop underneath just multiplies the problem: now you have several bad loops talking to each other.</p></div> <div><span class="text-purple-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">A graph doesn’t replace the layers below it—it organizes them. Each node in the graph still needs its own prompt, context, harness, and loop.</p></div> </div> </div> </div> <div class="topic-item"> <button aria-controls="p-3-1-6" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span> <span class="text-lg">⚙️</span><div><span class="font-medium">Loop harness × graph harness</span><span class="text-neutral-500 text-sm ml-2">- a script becomes a distributed runtime</span></div> </button> <div class="topic-explanation px-6 pb-4" id="p-3-1-6"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-purple-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">The loop harness fits in a script: input, context, budget, retry, output. The graph harness looks more like a distributed runtime: message routing between nodes, isolating node failures, state consistency, dynamic node creation, and observability into who ran, when, and with what latency.</p></div> <div><span class="text-purple-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">And that’s why frameworks gain traction when the conversation shifts from loops to graphs — the infrastructure problem changes category, not just size.</p></div> <div><span class="text-purple-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">It's not “more loops”; it's a distributed systems problem. Partial failure, shared state, and observability become mandatory, not optional.</p></div> </div> </div> </div> </div> <div class="p-4 bg-dark-700/30 flex justify-start space-x-3"> <button class="px-4 py-2 text-sm bg-dark-600 hover:bg-dark-500 rounded-lg transition-colors" onclick="openModal('modal-3-1')">View in Modal</button> <a class="px-4 py-2 text-sm bg-purple-600 hover:bg-purple-500 text-white rounded-lg transition-colors" href="modulo-3-1.html">View Full</a> </div> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 mb-6" data-arckhé-module="3-2" data-arckhé-track="3" id="modulo-3-2"> <div class="p-6 border-b border-dark-600"> <div class="flex items-center justify-between mb-2"><span class="text-purple-400 font-bold">3.2</span><span class="text-xs text-neutral-500">~40 min</span></div> <h3 class="text-2xl font-bold mb-2">⚖️ The Real Comparison</h3> <p class="text-neutral-400 text-sm">The same work—a daily research summary—built as a standalone agent, as a loop, and as a graph. With the price of each.</p> </div> <div class="divide-y divide-dark-600"> <div class="topic-item"> <button aria-controls="p-3-2-1" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span> <span class="text-lg">🧑‍💻</span><div><span class="font-medium">Agentic: an agent with tools and judgment</span><span class="text-neutral-500 text-sm ml-2">- you describe the objective</span></div> </button> <div class="topic-explanation px-6 pb-4" id="p-3-2-1"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-purple-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">You describe the goal and provide tools, and the model decides what to do. No drawn-out cycle or explicit output test.</p></div> <div><span class="text-purple-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">And the most common starting point and the fastest to set up — and also the hardest to predict or debug when something goes wrong.</p></div> <div><span class="text-purple-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">The model’s judgment replaces structure you designed. It works well on short tasks; it degrades on long or repeated tasks.</p></div> </div> </div> </div> <div class="topic-item"> <button aria-controls="p-3-2-2" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span> <span class="text-lg">🔁</span><div><span class="font-medium">Loop: the cycle drawn with an exit test</span><span class="text-neutral-500 text-sm ml-2">- you design the cycle</span></div> </button> <div class="topic-explanation px-6 pb-4" id="p-3-2-2"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-purple-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">You stop writing prompts and start designing the cycle and stopping condition — discover, plan, act, verify, stop.</p></div> <div><span class="text-purple-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">And the cheapest quality improvement there is: the same model, with a designed cycle, makes fewer mistakes and converges faster.</p></div> <div><span class="text-purple-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">The verifier becomes the quality ceiling — the entire topic of Track 2. Here it reappears only as a component of the comparison.</p></div> </div> </div> </div> <div class="topic-item"> <button aria-controls="p-3-2-3" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 text-sm font-bold flex items-center justify-center flex-shrink-0">3</span> <span class="text-lg">🕸️</span><div><span class="font-medium">Graph: composed loops with explicit edges</span><span class="text-neutral-500 text-sm ml-2">- multiple nodes, path mapped out in advance</span></div> </button> <div class="topic-explanation px-6 pb-4" id="p-3-2-3"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-purple-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">Several nodes, each with its own loop, with the path between them written down before running—not inferred by the model in real time.</p></div> <div><span class="text-purple-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">And the only one of the three formats that allows true parallelism and separate contexts by role. It’s also the most expensive to maintain.</p></div> <div><span class="text-purple-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">Explicit edges are the key difference: control flow becomes something you can read in a diagram, not something you reconstruct from a transcript.</p></div> </div> </div> </div> <div class="topic-item"> <button aria-controls="p-3-2-4" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span> <span class="text-lg">📰</span><div><span class="font-medium">The same case in three formats</span><span class="text-neutral-500 text-sm ml-2">- the daily research summary</span></div> </button> <div class="topic-explanation px-6 pb-4" id="p-3-2-4"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-purple-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">As a single loop, one agent does everything in one window, reads the sources one by one, and reviews its own text in the same context (rubber-stamps it). As a graph: researcher (opens N sources in parallel) → writer (only the notes, clean context) → reviewer (fresh context, sees only the text and criteria, and has a "rejected" edge back).</p></div> <div><span class="text-purple-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">Looking at the same case in all three formats is the only way to compare without rhetoric—the numbers and failures are visible side by side.</p></div> <div><span class="text-purple-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">Fan-out (parallel researcher) and clean context per role (the writer only sees notes; the reviewer only sees the text and criteria) are the two differences that really matter.</p></div> </div> </div> </div> <div class="topic-item"> <button aria-controls="p-3-2-5" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 text-sm font-bold flex items-center justify-center flex-shrink-0">5</span> <span class="text-lg">✨</span><div><span class="font-medium">What genuinely new things the graph provides</span><span class="text-neutral-500 text-sm ml-2">- it's not just an org chart</span></div> </button> <div class="topic-explanation px-6 pb-4" id="p-3-2-5"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-purple-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">Specialized parallel nodes with clean, separate contexts; fan-out and fan-in as first-class operations; control flow that's readable as a diagram instead of reconstructed from a transcript.</p></div> <div><span class="text-purple-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">These are the three benefits that a loop, no matter how well written, cannot reproduce — because a loop is sequential by definition.</p></div> <div><span class="text-purple-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">None of these benefits are just rhetoric: each addresses a specific structural failure of the single loop seen in Track 2.</p></div> </div> </div> </div> <div class="topic-item"> <button aria-controls="p-3-2-6" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span> <span class="text-lg">💸</span><div><span class="font-medium">What the graph demands</span><span class="text-neutral-500 text-sm ml-2">- the cost no one mentions in the tweet</span></div> </button> <div class="topic-explanation px-6 pb-4" id="p-3-2-6"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-purple-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">Three prompts to maintain instead of one; a state schema between nodes (what exactly does the researcher hand off to the writer?); and new failure modes—a merge that swallows a source, routing that keeps going back and forth, state that leaks from one node to another.</p></div> <div><span class="text-purple-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">For a task that runs every day, it’s worth it; for a task that runs once, it’s pure overhead. Knowing this helps you avoid adopting graphs just because they’re trendy.</p></div> <div><span class="text-purple-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">The degenerate case: a graph with ONE node and all the tools is a reinvented loop—the structure isn’t doing anything.</p></div> </div> </div> </div> </div> <div class="p-4 bg-dark-700/30 flex justify-start space-x-3"> <button class="px-4 py-2 text-sm bg-dark-600 hover:bg-dark-500 rounded-lg transition-colors" onclick="openModal('modal-3-2')">View in Modal</button> <a class="px-4 py-2 text-sm bg-purple-600 hover:bg-purple-500 text-white rounded-lg transition-colors" href="modulo-3-2.html">View Full</a> </div> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 mb-6" data-arckhé-module="3-3" data-arckhé-track="3" id="modulo-3-3"> <div class="p-6 border-b border-dark-600"> <div class="flex items-center justify-between mb-2"><span class="text-purple-400 font-bold">3.3</span><span class="text-xs text-neutral-500">~40 min</span></div> <h3 class="text-2xl font-bold mb-2">🔍 Myth × fact</h3> <p class="text-neutral-400 text-sm">The antidote to the next tweet. What’s real, what’s a rebrand, and what’s a marketing number.</p> </div> <div class="divide-y divide-dark-600"> <div class="topic-item"> <button aria-controls="p-3-3-1" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span> <span class="text-lg">⚰️</span><div><span class="font-medium">"Loop is dead"</span><span class="text-neutral-500 text-sm ml-2">- it didn't die; it became the node</span></div> </button> <div class="topic-explanation px-6 pb-4" id="p-3-3-1"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-purple-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">Loops did not die: they became the nodes in the graph. You do not graduate from loops to graphs; you compose loops into graphs when a loop is no longer enough.</p></div> <div><span class="text-purple-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">This myth makes people dismiss loops before mastering them—and poorly mastered loops underneath guarantee a bad graph on top.</p></div> <div><span class="text-purple-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">Composition, not replacement. Every graph node, when opened, is a loop with its own verifier and stopping condition.</p></div> </div> </div> </div> <div class="topic-item"> <button aria-controls="p-3-3-2" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span> <span class="text-lg">📚</span><div><span class="font-medium">GraphRAG and knowledge graphs aren’t graph engineering</span><span class="text-neutral-500 text-sm ml-2">- information ≠ execution</span></div> </button> <div class="topic-explanation px-6 pb-4" id="p-3-3-2"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-purple-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">One is an INFORMATION graph that the agent consults; the other is an EXECUTION graph, showing what runs and in what order. The industry mixes them up all the time.</p></div> <div><span class="text-purple-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">Confusing the two makes you buy the wrong tool for the problem you have — GraphRAG doesn't orchestrate agents, and vice versa.</p></div> <div><span class="text-purple-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">A knowledge graph answers “what do I know?” An execution graph answers “who does what, in what order?” They’re two different graphs with the same marketing name.</p></div> </div> </div> </div> <div class="topic-item"> <button aria-controls="p-3-3-3" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 text-sm font-bold flex items-center justify-center flex-shrink-0">3</span> <span class="text-lg">🎯</span><div><span class="font-medium">DSPy doesn’t optimize knowledge graphs</span><span class="text-neutral-500 text-sm ml-2">- common misattribution</span></div> </button> <div class="topic-explanation px-6 pb-4" id="p-3-3-3"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-purple-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">DSPy optimizes language model programs — prompts and parameters — not knowledge graphs. This is a common misattribution in discussions about graph engineering.</p></div> <div><span class="text-purple-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">Repeating the wrong attribution makes you reach for DSPy to solve a problem it can't solve, and ignore the tools that would.</p></div> <div><span class="text-purple-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">DSPy = program optimization. Don’t confuse it with graph storage or querying — they’re different tool categories.</p></div> </div> </div> </div> <div class="topic-item"> <button aria-controls="p-3-3-4" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span> <span class="text-lg">🏢</span><div><span class="font-medium">Anthropic didn’t announce "graph engineering"</span><span class="text-neutral-500 text-sm ml-2">- orchestration in code ≠ a new methodology</span></div> </button> <div class="topic-explanation px-6 pb-4" id="p-3-3-4"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-purple-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">Anthropic didn’t announce any discipline called graph engineering — it uses orchestration written in code, which is different from launching a methodology by that name.</p></div> <div><span class="text-purple-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">Citing "Anthropic launched graph engineering" as an authoritative source is a specific factual error that circulates a lot — it's good to know how to point it out.</p></div> <div><span class="text-purple-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">Orchestrating agents with code (graphs, queues, routing) is a long-standing engineering practice. The label "graph engineering" is recent; the practice is not.</p></div> </div> </div> </div> <div class="topic-item"> <button aria-controls="p-3-3-5" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 text-sm font-bold flex items-center justify-center flex-shrink-0">5</span> <span class="text-lg">📊</span><div><span class="font-medium">The numbers "18% more accuracy / 85% lower cost"</span><span class="text-neutral-500 text-sm ml-2">- where they come from, and where they don’t apply</span></div> </button> <div class="topic-explanation px-6 pb-4" id="p-3-3-5"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-purple-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">They came from a specific study on industrial diagrams, not a general agent benchmark. Repeating this as if it applied to any system is dishonest.</p></div> <div><span class="text-purple-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">It’s the clearest example of a marketing number floating around without context — useful for recognizing the pattern in any other stray number that comes up.</p></div> <div><span class="text-purple-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">Always ask: benchmark for what task, compared against what baseline, measured by whom. Without that, the number is just noise that looks like data.</p></div> </div> </div> </div> <div class="topic-item"> <button aria-controls="p-3-3-6" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span> <span class="text-lg">🕰️</span><div><span class="font-medium">Prior art: none of this is new</span><span class="text-neutral-500 text-sm ml-2">- the vocabulary is new; the pattern isn't</span></div> </button> <div class="topic-explanation px-6 pb-4" id="p-3-3-6"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-purple-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">State machines, XState, graph orchestration in LangGraph, AutoGen, and Google ADK predate the term. What is new in 2026 is the VOCABULARY.</p></div> <div><span class="text-purple-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">Judge the pattern, not the label. That’s the practical takeaway: most agents still don’t need a graph — many tasks are still just one model, a tool cycle, and a good stopping condition.</p></div> <div><span class="text-purple-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">A finite-state machine is the direct ancestor. Renaming it does not make the idea new — but it does not make the idea useless either.</p></div> </div> </div> </div> </div> <div class="p-4 bg-dark-700/30 flex justify-start space-x-3"> <button class="px-4 py-2 text-sm bg-dark-600 hover:bg-dark-500 rounded-lg transition-colors" onclick="openModal('modal-3-3')">View in Modal</button> <a class="px-4 py-2 text-sm bg-purple-600 hover:bg-purple-500 text-white rounded-lg transition-colors" href="modulo-3-3.html">View Full</a> </div> </div> <div class="flex flex-col sm:flex-row gap-4 mt-12"> <a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="../trilha2/index.html">← Track 2: Loop Engineering</a> <a class="flex-1 text-center px-6 py-3 bg-amber-600 text-white rounded-lg font-semibold hover:bg-amber-500 transition-colors" href="../trilha4/index.html">Track 4: Graph Engineering in practice →</a> </div> </div> </main> <div class="modal hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80" id="modal-3-1" onclick="if(event.target === this) closeModal()"> <div class="bg-dark-800 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-dark-600"> <div class="p-4 border-b border-dark-600 flex justify-between items-center flex-shrink-0"> <div class="flex items-center space-x-3"><span class="text-purple-400 font-bold">3.1</span><span class="font-semibold">The five layers</span></div> <button aria-label="Close" class="text-neutral-400 hover:text-white text-2xl leading-none" onclick="closeModal()">×</button> </div> <iframe class="flex-1 w-full rounded-b-xl" src="modulo-3-1.html" title="Module 3.1"></iframe> </div> </div> <div class="modal hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80" id="modal-3-2" onclick="if(event.target === this) closeModal()"> <div class="bg-dark-800 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-dark-600"> <div class="p-4 border-b border-dark-600 flex justify-between items-center flex-shrink-0"> <div class="flex items-center space-x-3"><span class="text-purple-400 font-bold">3.2</span><span class="font-semibold">The real comparison</span></div> <button aria-label="Close" class="text-neutral-400 hover:text-white text-2xl leading-none" onclick="closeModal()">×</button> </div> <iframe class="flex-1 w-full rounded-b-xl" src="modulo-3-2.html" title="Module 3.2"></iframe> </div> </div> <div class="modal hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80" id="modal-3-3" onclick="if(event.target === this) closeModal()"> <div class="bg-dark-800 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-dark-600"> <div class="p-4 border-b border-dark-600 flex justify-between items-center flex-shrink-0"> <div class="flex items-center space-x-3"><span class="text-purple-400 font-bold">3.3</span><span class="font-semibold">Myth × fact</span></div> <button aria-label="Close" class="text-neutral-400 hover:text-white text-2xl leading-none" onclick="closeModal()">×</button> </div> <iframe class="flex-1 w-full rounded-b-xl" src="modulo-3-3.html" title="Module 3.3"></iframe> </div> </div> <footer class="border-t border-dark-600 py-8 mt-16"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"> <p>Graph Engineering — From Loops to Graphs · ARCKHÉ 2026</p> <p class="mt-2"> <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">Arckhé</a> <span class="text-neutral-600 mx-1">-</span>  </p> </div> </footer> <script> function toggleTopic(button) {
     const topicItem = button.closest('.topic-item');
     const explanation = topicItem.querySelector('.topic-explanation');
     const moduleCard = button.closest('.bg-dark-800') || document;
@@ -555,9 +107,4 @@
     const dark = htmlEl.classList.contains('dark');
     localStorage.setItem('theme', dark ? 'dark' : 'light');
     try { const p = JSON.parse(localStorage.getItem('ARCKHÉ.prefs') || '{}'); p.theme = dark ? 'ARCKHÉ-dark' : 'claro'; localStorage.setItem('ARCKHÉ.prefs', JSON.stringify(p)); } catch (e) {}
-  });
-</script>
-<script src="../../../assets/learn.js"></script>
-<script>if (window.ARCKHÉ && typeof window.ARCKHÉ.init === 'function') { window.ARCKHÉ.init(); }</script>
-</body>
-</html>
+  }); </script> <script src="../../../assets/learn.js"></script> <script>if (window.ARCKHÉ && typeof window.ARCKHÉ.init === 'function') { window.ARCKHÉ.init(); }</script> </body> </html> 

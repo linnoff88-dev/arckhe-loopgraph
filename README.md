@@ -99,7 +99,7 @@ Feito com o formato **ARCKHÉ AI formato-curso-v2**.
 <!-- arckhe-backlink:v1 -->
 ## Mais no ARCKHÉ AI
 
-- [Ficha completa deste curso](https://linnoff88-dev.github.io/arckhe-loopgraph/cursos/232-graph-engineering-de-loops-a-grafos/)
-- [Guia: como aprender inteligência artificial](https://linnoff88-dev.github.io/arckhe-loopgraph/aprender-inteligencia-artificial/)
-- [Todos os cursos](https://linnoff88-dev.github.io/arckhe-loopgraph/cursos/)
+- [Ficha completa deste curso](https://linnoff88-dev.github.io/arckhe-loopgraph/)
+- [Guia: como aprender inteligência artificial](https://linnoff88-dev.github.io/arckhe-loopgraph/)
+- [Todos os cursos](https://linnoff88-dev.github.io/arckhe-loopgraph/)
 <!-- /arckhe-backlink:v1 -->
