@@ -94,7 +94,7 @@ e a documentação de LangGraph, Microsoft AutoGen e Google ADK. Detalhes em `do
 ---
 
 Feito com o formato **ARCKHÉ AI formato-curso-v2**.
-[ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-loopgraph) · [PRO](https://linnoff88-dev.github.io/arckhe-loopgraph)
+[ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-loopgraph/) · [PRO](https://linnoff88-dev.github.io/arckhe-loopgraph/)
 
 <!-- arckhe-backlink:v1 -->
 ## Mais no ARCKHÉ AI
